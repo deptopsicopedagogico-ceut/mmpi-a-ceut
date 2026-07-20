@@ -4,15 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calificador MMPI-A - Departamento Psicopedagógico</title>
+    
+    <!-- Favicon Oficial / Icono de la pestaña del navegador -->
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1ao9olFJOvSPvgmeyLJhkD1P0Pmq_R3T2">
+    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1ao9olFJOvSPvgmeyLJhkD1P0Pmq_R3T2">
+    
     <!-- Tailwind CSS para el diseño premium -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js para la graficación del perfil psicométrico -->
+    
+    <!-- Chart.js para el trazado del perfil psicométrico de adolescentes -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- FontAwesome para la iconografía intuitiva -->
+    
+    <!-- FontAwesome para iconografía intuitiva -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter para la UI y Merriweather para el informe clínico -->
+    
+    <!-- Google Fonts: Inter para la UI e interfaz de usuario, y Merriweather para el informe clínico imprimible -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&family=Merriweather:ital,wght=0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    
     <script>
+        // Manejador síncrono temprano para fallas de carga de logotipos institucionales
+        window.handleLogoError = function(imgElement) {
+            const container = imgElement.parentElement;
+            if (container) {
+                container.innerHTML = `
+                    <svg class="w-12 h-12 text-navy-800 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332-.477-4.5-1.253"></path>
+                    </svg>
+                `;
+            }
+        };
+
+        // Personalización de la paleta corporativa premium de CEUT
         tailwind.config = {
             theme: {
                 extend: {
@@ -52,6 +74,7 @@
             }
         }
     </script>
+    
     <style>
         @media print {
             .no-print {
@@ -93,8 +116,10 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
 
+    <!-- Contenedor global de Toasts -->
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+    <!-- Confirmación de Modal Personalizada -->
     <div id="custom-confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 no-print">
         <div class="bg-white rounded-xl shadow-xl border border-slate-200 max-w-sm w-full p-6 space-y-4">
             <div class="flex items-center gap-3 text-red-600">
@@ -104,11 +129,12 @@
             <p class="text-xs text-slate-600 leading-relaxed" id="confirm-message">Esta acción no se puede deshacer de forma directa.</p>
             <div class="flex justify-end gap-2 pt-2">
                 <button id="confirm-cancel-btn" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-xs transition-all">Cancelar</button>
-                <button id="confirm-ok-btn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition-all">Eliminar</button>
+                <button id="confirm-ok-btn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition-all">Confirmar</button>
             </div>
         </div>
     </div>
 
+    <!-- Cabecera Institucional Premium -->
     <header class="bg-gradient-to-r from-navy-950 via-navy-900 to-slate-900 text-white border-b-2 border-gold-600/60 shadow-lg no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
             <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
@@ -118,38 +144,29 @@
                         <img 
                             id="header-logo" 
                             src="https://lh3.googleusercontent.com/d/1ao9olFJOvSPvgmeyLJhkD1P0Pmq_R3T2" 
-                            alt="Logotipo del Departamento" 
+                            alt="Logotipo CEUT" 
                             class="object-contain w-full h-full"
-                            onerror="handleLogoError(this)"
+                            onerror="this.src='Gemini_Generated_Image_ob1grpob1grpob1g-removebg-preview.png'; this.onerror=function(){window.handleLogoError(this);};"
                         >
                     </div>
                     <div>
                         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white flex flex-wrap items-center gap-2 justify-center sm:justify-start">
-                            MMPI-A <span class="text-gold-400 font-semibold text-xs tracking-wider uppercase px-2 py-0.5 bg-gold-400/10 rounded border border-gold-400/20">Calibrador Adolescentes</span>
+                            MMPI-A <span class="text-gold-400 font-semibold text-xs tracking-wider uppercase px-2 py-0.5 bg-gold-400/10 rounded border border-gold-400/20">Calificador Adolescentes</span>
                         </h1>
                         <p class="text-xs text-slate-300 mt-0.5 font-medium tracking-wide">Valoración Clínico-Psicopedagógica Estandarizada para Adolescentes con Soporte de IA</p>
                     </div>
                 </div>
 
                 <div class="flex flex-col items-center lg:items-end gap-2.5">
+                    <!-- Estado de sincronización en la nube -->
                     <div id="cloud-status-badge" class="flex items-center gap-2 px-3 py-1 bg-red-500/10 border border-red-500/20 text-red-400 text-[10px] font-bold uppercase tracking-wider rounded-full transition-all duration-300">
                         <span id="cloud-status-dot" class="w-2 h-2 bg-red-500 rounded-full"></span>
                         <span id="cloud-status-text">Conectando a la Nube...</span>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-center gap-2">
-                        <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider mr-1 block lg:inline w-full lg:w-auto text-center font-mono">Casos de Simulación:</span>
-                        <button onclick="loadScenario('normal')" class="px-3 py-1.5 text-xs font-semibold bg-navy-800 hover:bg-navy-100 hover:text-navy-950 text-slate-200 rounded border border-slate-700 hover:border-gold-500 transition-all">
-                            Adaptado (Sano)
-                        </button>
-                        <button onclick="loadScenario('anxious')" class="px-3 py-1.5 text-xs font-semibold bg-navy-800 hover:bg-navy-100 hover:text-navy-950 text-slate-200 rounded border border-slate-700 hover:border-gold-500 transition-all">
-                            Ansioso-Depresivo
-                        </button>
-                        <button onclick="loadScenario('conduct')" class="px-3 py-1.5 text-xs font-semibold bg-navy-800 hover:bg-navy-100 hover:text-navy-950 text-slate-200 rounded border border-slate-700 hover:border-gold-500 transition-all">
-                            Disocial (Conflictivo)
-                        </button>
-                        <button onclick="triggerResetConfirmation()" class="px-3 py-1.5 text-xs font-semibold bg-red-950/40 hover:bg-red-800 text-red-200 rounded border border-red-900/30 transition-all">
-                            Vaciar Todo
+                        <button onclick="window.triggerResetConfirmation()" class="px-4 py-1.5 text-xs font-bold bg-red-950/40 hover:bg-red-800 text-red-200 rounded-lg border border-red-900/30 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash-arrow-up"></i> Vaciar Todo / Nuevo Expediente
                         </button>
                     </div>
                 </div>
@@ -157,32 +174,56 @@
         </div>
     </header>
 
+    <!-- Contenedor de la navegación -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         
+        <!-- Banner de Diagnóstico del Estado de Firebase -->
+        <div id="firebase-restricted-warning" class="hidden bg-amber-50 border-l-4 border-amber-600 p-4 mb-6 rounded-r-xl shadow-sm no-print">
+            <div class="flex gap-3">
+                <div class="text-amber-600 text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="space-y-1">
+                    <h4 class="font-bold text-amber-900 text-sm">Configuración de Seguridad de Firebase Pendiente</h4>
+                    <p class="text-xs text-amber-800 leading-relaxed">
+                        Detectamos la restricción de inicio de sesión anónimo en tu consola de Firebase (`auth/admin-restricted-operation`).
+                    </p>
+                    <div class="pt-2 text-xs text-slate-700 space-y-1">
+                        <p class="font-bold">Cómo habilitarlo en tu Consola Firebase:</p>
+                        <ol class="list-decimal list-inside space-y-0.5 text-[11px] text-slate-600">
+                            <li>Ve a tu consola de Firebase -> proyecto <strong>mmpi-a-ceut</strong>.</li>
+                            <li>Entra a <strong>Build (Compilación)</strong> -> <strong>Authentication</strong>.</li>
+                            <li>En la pestaña <strong>Sign-in method</strong>, busca el proveedor <strong>Anónimo</strong>, actívalo y guarda los cambios.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pestañas de Navegación -->
         <div class="flex border-b border-slate-200 mb-6 no-print overflow-x-auto whitespace-nowrap">
-            <button id="tab-btn-inputs" onclick="switchTab('inputs')" class="py-3 px-5 text-sm font-semibold border-b-2 border-gold-600 text-navy-900 focus:outline-none flex items-center gap-2 transition-all">
+            <button id="tab-btn-inputs" onclick="window.switchTab('inputs')" class="py-3 px-5 text-sm font-semibold border-b-2 border-gold-600 text-navy-900 focus:outline-none flex items-center gap-2 transition-all">
                 <i class="fa-solid fa-graduation-cap text-gold-600"></i>
                 1. Datos del Alumno
             </button>
-            <button id="tab-btn-reactivos" onclick="switchTab('reactivos')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all">
+            <button id="tab-btn-reactivos" onclick="window.switchTab('reactivos')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all">
                 <i class="fa-solid fa-list-check"></i>
                 2. Captura de Reactivos (478)
             </button>
-            <button id="tab-btn-results" onclick="switchTab('results')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all">
+            <button id="tab-btn-results" onclick="window.switchTab('results')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all">
                 <i class="fa-solid fa-chart-line"></i>
                 3. Perfil de Escalas y Gráfica
             </button>
-            <button id="tab-btn-report" onclick="switchTab('report')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all">
+            <button id="tab-btn-report" onclick="window.switchTab('report')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all">
                 <i class="fa-solid fa-file-medical"></i>
                 4. Expediente e Informe Integral
             </button>
-            <button id="tab-btn-archive" onclick="switchTab('archive')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all relative">
+            <button id="tab-btn-archive" onclick="window.switchTab('archive')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all relative">
                 <i class="fa-solid fa-box-archive text-navy-600"></i>
                 5. Archivo de Expedientes
                 <span id="archive-count-badge" class="absolute -top-1 -right-1 bg-navy-600 text-white text-[9px] font-black rounded-full px-1.5 py-0.5 border border-white">0</span>
             </button>
         </div>
 
+        <!-- SECCIÓN 1: Ficha de Identificación -->
         <section id="section-inputs" class="space-y-6">
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                 <h3 class="text-lg font-bold text-navy-900 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
@@ -192,24 +233,24 @@
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Nombre Completo del Alumno</label>
-                        <input type="text" id="patient-name" value="Rodrigo Salazar Medina" oninput="triggerAutosave()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all">
+                        <input type="text" id="patient-name" placeholder="Ej: Rodrigo Salazar Medina" oninput="window.triggerAutosave()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Folio Único de Expediente</label>
                         <div class="flex gap-1">
-                            <input type="text" id="patient-id" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all font-mono font-bold text-navy-950" placeholder="Generando folio...">
-                            <button type="button" onclick="generateUniqueFolio()" class="px-3 bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-white rounded-lg text-xs transition-all flex items-center justify-center shrink-0" title="Generar nuevo folio único">
+                            <input type="text" id="patient-id" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all font-mono font-bold text-navy-950" placeholder="Generando folio..." readonly>
+                            <button type="button" onclick="window.generateUniqueFolio()" class="px-3 bg-navy-800 hover:bg-gold-500 hover:text-navy-950 text-white rounded-lg text-xs transition-all flex items-center justify-center shrink-0" title="Generar nuevo folio único">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i>
                             </button>
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Edad (Rango MMPI-A: 12-18 años)</label>
-                        <input type="number" id="patient-age" value="15" min="12" max="18" oninput="triggerAutosave()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all">
+                        <input type="number" id="patient-age" value="15" min="12" max="18" oninput="window.triggerAutosave()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Baremos de Género (Adolescentes)</label>
-                        <select id="patient-gender" onchange="processAllCalculations(); triggerAutosave();" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 text-slate-700 font-medium cursor-pointer transition-all">
+                        <select id="patient-gender" onchange="window.processAllCalculations(); window.triggerAutosave();" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 text-slate-700 font-medium cursor-pointer transition-all">
                             <option value="male" selected>Masculino (Adolescente)</option>
                             <option value="female">Femenino (Adolescente)</option>
                         </select>
@@ -218,15 +259,16 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Orientador(a) / Psicopedagogo(a) Responsable</label>
-                        <input type="text" id="evaluator-name" value="Lic. Claudia Domínguez Ortiz" oninput="triggerAutosave()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all">
+                        <input type="text" id="evaluator-name" placeholder="Nombre del Evaluador" oninput="window.triggerAutosave()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Motivo de la Valoración / Canalización Escolar</label>
-                        <input type="text" id="evaluation-reason" value="Bajo desempeño en el segundo bimestre escolar, conductas de retraimiento social y sospecha de sintomatología ansioso-depresiva afectando el aprendizaje." oninput="triggerAutosave()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all">
+                        <input type="text" id="evaluation-reason" placeholder="Describa el motivo de valoración de forma breve" oninput="window.triggerAutosave()" class="w-full bg-slate-50 focus:bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all">
                     </div>
                 </div>
             </div>
 
+            <!-- Tarjeta de Sincronización Interactiva -->
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div class="space-y-1">
                     <h4 class="text-sm font-bold text-navy-900 flex items-center gap-2">
@@ -235,22 +277,22 @@
                     </h4>
                     <p class="text-xs text-slate-500 flex items-center gap-1">
                         <span class="w-2 h-2 bg-emerald-500 rounded-full inline-block animate-ping"></span>
-                        <span id="cloud-sync-text" class="font-medium text-slate-600">Todos los cambios se guardan de forma segura en la nube automáticamente.</span>
+                        <span id="cloud-sync-text" class="font-medium text-slate-600">Todos los cambios se guardan en la nube de forma segura de manera automática.</span>
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="saveCurrentReportToDB(true)" class="px-5 py-2.5 bg-navy-950 hover:bg-gold-500 hover:text-navy-950 text-white font-extrabold rounded-lg text-xs transition-all flex items-center gap-2 uppercase tracking-wider shadow-sm">
+                    <button onclick="window.saveCurrentReportToDB(true)" class="px-5 py-2.5 bg-navy-950 hover:bg-gold-500 hover:text-navy-950 text-white font-extrabold rounded-lg text-xs transition-all flex items-center gap-2 uppercase tracking-wider shadow-sm">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                         Forzar Guardado en Nube
                     </button>
-                    <button onclick="downloadBackupJSON()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-xs border border-slate-200 transition-all flex items-center gap-2">
+                    <button onclick="window.downloadBackupJSON()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-xs border border-slate-200 transition-all flex items-center gap-2">
                         <i class="fa-solid fa-download"></i>
                         Exportar Respaldo (.json)
                     </button>
                     <label class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-xs border border-slate-200 transition-all flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-upload"></i>
                         Importar Respaldo
-                        <input type="file" id="backup-file-picker" accept=".json" onchange="uploadBackupJSON(event)" class="hidden">
+                        <input type="file" id="backup-file-picker" accept=".json" onchange="window.uploadBackupJSON(event)" class="hidden">
                     </label>
                 </div>
             </div>
@@ -262,19 +304,20 @@
                         Estandarización del Cuadernillo de 478 Reactivos
                     </h4>
                     <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
-                        Este calificador integra de forma exclusiva el baremo para adolescentes (MMPI-A). El sistema calcula de manera directa las puntuaciones T y omite de forma deliberada el peso de la fracción K en las escalas clínicas clínicas básicas, apegándose a los criterios psicométricos internacionales de diagnóstico de adolescentes.
+                        Este calificador integra de forma exclusiva el baremo para adolescentes (MMPI-A). El sistema calcula de manera directa las puntuaciones T y omite de forma deliberada el peso de la fracción K en las escalas clínicas básicas, apegándose a los criterios psicométricos internacionales de diagnóstico de adolescentes.
                     </p>
                 </div>
-                <button onclick="switchTab('reactivos')" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold rounded-lg text-xs shadow-md transition-all uppercase tracking-wider shrink-0">
+                <button onclick="window.switchTab('reactivos')" class="px-5 py-2.5 bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold rounded-lg text-xs shadow-md transition-all uppercase tracking-wider shrink-0 font-sans">
                     Ir al Vaciador de Cuadernillo
                 </button>
             </div>
         </section>
 
+        <!-- SECCIÓN 2: Vaciador de Cuadernillo (478) -->
         <section id="section-reactivos" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
-                <!-- Entrada Rápida de Teclado -->
+                <!-- Panel Lateral Izquierdo de Entrada Rápida -->
                 <div class="lg:col-span-4 space-y-6">
                     
                     <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
@@ -282,7 +325,7 @@
                             <i class="fa-solid fa-keyboard text-gold-600 mr-1"></i> Entrada Rápida de Teclado
                         </h4>
                         <p class="text-xs text-slate-500 mb-4 leading-relaxed">
-                            Agiliza el vaciado físico de la hoja de respuestas usando tu teclado numérico o de texto. El cursor avanzará de forma automática al reactivo continuo:
+                            Agiliza el vaciado físico de la hoja de respuestas usando tu teclado. El cursor avanzará de forma automática al reactivo continuo:
                         </p>
                         <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg mb-4 border border-slate-100">
                             <span class="text-xs font-semibold text-slate-700">Captura veloz activa</span>
@@ -311,7 +354,7 @@
                             Si tienes guardada la secuencia de respuestas de la prueba en formato de texto plano, pégala aquí para una carga instantánea:
                         </p>
                         <textarea id="bulk-answers-input" placeholder="Ejemplo: V,F,F,V,V,F,V,V,V,F,V,F..." class="w-full h-32 bg-slate-50 focus:bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-mono outline-none focus:ring-2 focus:ring-gold-500 resize-none"></textarea>
-                        <button onclick="loadBulkAnswers()" class="w-full mt-2 py-2 bg-navy-900 hover:bg-gold-600 text-white font-bold rounded-lg text-xs tracking-wider uppercase shadow-md transition-all">
+                        <button onclick="window.loadBulkAnswers()" class="w-full mt-2 py-2 bg-navy-900 hover:bg-gold-600 text-white font-bold rounded-lg text-xs tracking-wider uppercase shadow-md transition-all">
                             Procesar Secuencia Escaneada
                         </button>
                     </div>
@@ -341,6 +384,7 @@
 
                 </div>
 
+                <!-- Hoja de Registro Virtual de 478 reactivos -->
                 <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col h-[650px]">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-100 pb-3 mb-4 gap-2">
                         <div>
@@ -351,10 +395,10 @@
                             <p class="text-xs text-slate-500">Haz clic sobre cualquier reactivo para modificar de forma manual su valor.</p>
                         </div>
                         <div class="flex gap-2 w-full sm:w-auto">
-                            <button onclick="fillAllResponses('V')" class="px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded border border-emerald-200 transition-all">
+                            <button onclick="window.fillAllResponses('V')" class="px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded border border-emerald-200 transition-all">
                                 Todo Verdadero
                             </button>
-                            <button onclick="fillAllResponses('F')" class="px-2.5 py-1 text-[10px] font-bold bg-red-50 text-red-700 hover:bg-red-100 rounded border border-red-200 transition-all">
+                            <button onclick="window.fillAllResponses('F')" class="px-2.5 py-1 text-[10px] font-bold bg-red-50 text-red-700 hover:bg-red-100 rounded border border-red-200 transition-all">
                                 Todo Falso
                             </button>
                         </div>
@@ -368,7 +412,7 @@
                             <i class="fa-solid fa-circle-notch animate-spin text-emerald-500"></i>
                             Los cambios se respaldan continuamente de forma segura en la nube.
                         </span>
-                        <button onclick="switchTab('results')" class="px-6 py-2.5 bg-gradient-to-r from-navy-900 to-navy-800 hover:from-gold-600 hover:to-gold-700 text-white rounded-lg text-xs font-bold tracking-wider uppercase shadow-md transition-all flex items-center gap-2">
+                        <button onclick="window.switchTab('results')" class="px-6 py-2.5 bg-gradient-to-r from-navy-900 to-navy-800 hover:from-gold-600 hover:to-gold-700 text-white rounded-lg text-xs font-bold tracking-wider uppercase shadow-md transition-all flex items-center gap-2">
                             Calcular Escalas y Gráfica
                             <i class="fa-solid fa-circle-arrow-right"></i>
                         </button>
@@ -378,6 +422,7 @@
             </div>
         </section>
 
+        <!-- SECCIÓN 3: Gráfica y Resultados -->
         <section id="section-results" class="hidden space-y-6">
             
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
@@ -402,6 +447,7 @@
                 </div>
             </div>
 
+            <!-- Tabla de Desglose de Escalas -->
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                 <div class="border-b border-slate-100 pb-3 mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                     <div>
@@ -409,7 +455,7 @@
                             <span class="w-1.5 h-5 bg-navy-800 rounded-full"></span>
                             Tabla de Desglose de Escalas Clínicas y de Validez (MMPI-A)
                         </h3>
-                        <p class="text-xs text-slate-500">Los resultados omiten la fracción K para acatar los estándares empíricos de adolescentes.</p>
+                        <p class="text-xs text-slate-500">Los resultados omiten de forma definitiva la fracción K para acatar los estándares empíricos de adolescentes.</p>
                     </div>
                     <span class="text-xs font-bold text-gold-700 bg-gold-50 border border-gold-200/50 px-2.5 py-1 rounded">
                         Perfil Adolescente Activo &bull; Sin Corrección K
@@ -427,41 +473,45 @@
                                 <th class="p-3">Interpretación Clínica Básica</th>
                             </tr>
                         </thead>
-                        <tbody id="scores-table-body" class="text-sm divide-y divide-slate-100"></tbody>
+                        <tbody id="scores-table-body" class="text-sm divide-y divide-slate-100">
+                            <!-- Inyectado dinámicamente -->
+                        </tbody>
                     </table>
                 </div>
             </div>
 
             <div class="flex justify-end pt-2 no-print">
-                <button onclick="switchTab('report')" class="px-6 py-3 bg-gradient-to-r from-gold-600 to-gold-700 hover:from-navy-900 hover:to-navy-800 text-white rounded-lg font-bold tracking-wider uppercase shadow-md transition-all flex items-center gap-2">
+                <button onclick="window.switchTab('report')" class="px-6 py-3 bg-gradient-to-r from-gold-600 to-gold-700 hover:from-navy-900 hover:to-navy-800 text-white rounded-lg font-bold tracking-wider uppercase shadow-md transition-all flex items-center gap-2">
                     Generar Análisis Clínico y Psicopedagógico (IA)
                     <i class="fa-solid fa-brain"></i>
                 </button>
             </div>
         </section>
 
+        <!-- SECCIÓN 4: Expediente e Informe Integral -->
         <section id="section-report" class="hidden space-y-6">
             
-            <div class="flex justify-between items-center no-print">
-                <span class="text-sm text-slate-500 italic flex items-center gap-2">
-                    <i class="fa-solid fa-circle-info text-blue-500"></i>
+            <!-- Barra superior del informe -->
+            <div class="flex flex-col sm:flex-row justify-between items-center no-print font-sans gap-3">
+                <span class="text-sm text-slate-500 italic flex items-center gap-2 font-sans">
+                    <i class="fa-solid fa-info-circle text-blue-500"></i>
                     Utiliza el motor de inteligencia artificial de Gemini para redactar el análisis de doble valoración.
                 </span>
-                <div class="flex gap-2">
-                    <button onclick="saveCurrentReportToDB(true)" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg shadow-sm transition-all flex items-center gap-2 text-xs">
+                <div class="flex gap-2 w-full sm:w-auto">
+                    <button onclick="window.saveCurrentReportToDB(true)" class="flex-1 sm:flex-initial px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 text-xs">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                         Guardar Copia en Sistema
                     </button>
-                    <button onclick="window.print()" class="px-5 py-2.5 bg-navy-900 hover:bg-gold-600 text-white font-bold rounded-lg shadow-md transition-all flex items-center gap-2 text-xs">
+                    <button onclick="window.print()" class="flex-1 sm:flex-initial px-5 py-2.5 bg-navy-900 hover:bg-gold-600 text-white font-bold rounded-lg shadow-md transition-all flex items-center justify-center gap-2 text-xs">
                         <i class="fa-solid fa-print"></i>
                         Imprimir Expediente de Doble Valoración
                     </button>
                 </div>
             </div>
 
-            <div class="bg-gradient-to-br from-navy-900 via-navy-950 to-slate-900 text-white rounded-xl shadow-md border border-gold-600/30 p-6 no-print space-y-4">
+            <!-- Panel de Entrada de Clave API e IA -->
+            <div class="bg-gradient-to-br from-navy-900 via-navy-950 to-slate-900 text-white rounded-xl shadow-md border border-gold-600/30 p-6 no-print space-y-4 font-sans">
                 
-                <!-- Sección para guardar localmente la API Key -->
                 <div class="bg-slate-950/60 p-4 rounded-lg border border-slate-800 space-y-3">
                     <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
                         <div class="flex items-center gap-2">
@@ -474,7 +524,7 @@
                     </div>
                     <div class="relative">
                         <input type="password" id="gemini-api-key" placeholder="Pega aquí tu clave de API (comienza con AIzaSy...)" class="w-full bg-slate-900/90 border border-slate-700/60 rounded-lg pl-3 pr-10 py-2 text-xs font-mono text-gold-300 placeholder-slate-500 focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 outline-none transition-all">
-                        <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-3 top-2 text-slate-400 hover:text-slate-200">
+                        <button type="button" onclick="window.toggleApiKeyVisibility()" class="absolute right-3 top-2 text-slate-400 hover:text-slate-200">
                             <i id="eye-icon" class="fa-solid fa-eye text-xs"></i>
                         </button>
                     </div>
@@ -484,13 +534,13 @@
                     <div>
                         <h3 class="text-lg font-black text-gold-400 flex items-center gap-2 font-mono">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            Análisis Clínico y Psicopedagógico con Gemini 3.1 Flash
+                            Análisis Clínico y Psicopedagógico con Gemini 1.5 Flash
                         </h3>
                         <p class="text-xs text-slate-300 leading-relaxed max-w-2xl mt-1">
-                            El asistente clínico de IA evaluará el perfil psicométrico de adolescencia (MMPI-A). Desarrollará una <strong class="text-gold-300">Valoración Clínica</strong> del estado de salud mental (ansiedad, depresión, esquizofrenia, etc.) y una <strong class="text-gold-300">Valoración Psicopedagógica</strong> (rendimiento escolar, adaptaciones curriculares en México).
+                            El asistente clínico de IA evaluará el perfil psicométrico de adolescencia (MMPI-A). Desarrollará una <strong class="text-gold-300">Valoración Clínica</strong> del estado de salud mental (ansiedad, depresión, etc.) y una <strong class="text-gold-300">Valoración Psicopedagógica</strong> (rendimiento escolar, adaptaciones curriculares en México).
                         </p>
                     </div>
-                    <button id="run-ai-analysis-btn" onclick="triggerGeminiAnalysis()" class="px-6 py-3 bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold rounded-lg text-xs tracking-wider uppercase shadow-lg transition-all flex items-center gap-2 shrink-0">
+                    <button id="run-ai-analysis-btn" onclick="window.triggerGeminiAnalysis()" class="px-6 py-3 bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold rounded-lg text-xs tracking-wider uppercase shadow-lg transition-all flex items-center gap-2 shrink-0">
                         <i class="fa-solid fa-gears animate-spin text-sm hidden" id="ai-loading-spinner"></i>
                         Generar Análisis Integral
                     </button>
@@ -501,7 +551,7 @@
                     <label class="block text-xs font-bold text-slate-300 uppercase tracking-wide">¿Deseas realizar una pregunta de caso específica sobre la salud mental u orientación del estudiante?</label>
                     <div class="flex gap-2">
                         <input type="text" id="ai-custom-query" placeholder="Ej: ¿Qué adecuaciones específicas dentro del aula de clases se recomiendan para mitigar su nivel de retraimiento social?" class="flex-grow bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:ring-2 focus:ring-gold-500 outline-none">
-                        <button onclick="triggerGeminiQuery()" class="px-4 py-2 bg-slate-700 hover:bg-gold-500 hover:text-slate-950 text-white font-bold rounded-lg text-xs transition-all tracking-wider uppercase font-sans">
+                        <button onclick="window.triggerGeminiQuery()" class="px-4 py-2 bg-slate-700 hover:bg-gold-500 hover:text-slate-950 text-white font-bold rounded-lg text-xs transition-all tracking-wider uppercase font-sans">
                             Consultar Supervisor IA
                         </button>
                     </div>
@@ -509,7 +559,7 @@
             </div>
 
             <!-- Spinner de carga del informe -->
-            <div id="ai-loading-overlay" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-8 text-center space-y-4">
+            <div id="ai-loading-overlay" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-8 text-center space-y-4 font-sans">
                 <div class="flex justify-center">
                     <div class="animate-bounce p-3 bg-gold-100 rounded-full border border-gold-300 text-gold-700">
                         <i class="fa-solid fa-brain text-3xl"></i>
@@ -526,9 +576,9 @@
                 </div>
             </div>
 
+            <!-- Vista del Expediente Imprimible / Tarjeta Oficial -->
             <div id="report-print-container" class="bg-white rounded-xl shadow-md border border-slate-200 p-8 md:p-12 print-card font-serif max-w-4xl mx-auto">
                 
-                <!-- Encabezado Clínico de la Institución -->
                 <div class="border-b-4 border-navy-900 pb-6 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-4 text-center md:text-left flex-col md:flex-row">
                         <div class="bg-white p-1 rounded border border-slate-300 w-20 h-20 flex items-center justify-center shrink-0">
@@ -537,7 +587,7 @@
                                 src="https://lh3.googleusercontent.com/d/1ao9olFJOvSPvgmeyLJhkD1P0Pmq_R3T2" 
                                 alt="Escudo de la Institución" 
                                 class="object-contain w-full h-full"
-                                onerror="handleLogoError(this)"
+                                onerror="this.src='Gemini_Generated_Image_ob1grpob1grpob1g-removebg-preview.png'; this.onerror=function(){window.handleLogoError(this);};"
                             >
                         </div>
                         <div class="text-center md:text-left font-sans">
@@ -553,38 +603,35 @@
                     </div>
                 </div>
 
-                <!-- Título Oficial -->
                 <div class="text-center mb-8 font-sans">
                     <h2 class="text-xl font-black uppercase tracking-wider text-navy-950 border-b border-slate-200 pb-2">Informe de Valoración Clínico-Psicopedagógica</h2>
                     <p class="text-xs text-slate-500 mt-1">Estandarización MMPI-A &bull; Diagnóstico de Adolescentes en Entorno Escolar</p>
                 </div>
 
-                <!-- Ficha Técnica del Alumno -->
                 <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm mb-8 font-sans">
-                    <div><strong class="text-navy-950">Alumno Evaluado:</strong> <span id="r-name" class="text-slate-700 font-medium">--</span></div>
+                    <div><strong class="text-navy-950">Alumno Evaluado:</strong> <span id="r-name" class="text-slate-700 font-medium font-sans">--</span></div>
                     <div><strong class="text-navy-950">Nº de Expediente / Folio:</strong> <span id="r-id" class="text-slate-700 font-medium font-mono font-bold">--</span></div>
-                    <div><strong class="text-navy-950">Edad del Alumno:</strong> <span id="r-age" class="text-slate-700 font-medium">-- años</span></div>
-                    <div><strong class="text-navy-950">Baremos Normativos:</strong> <span id="r-gender" class="text-slate-700 font-medium">--</span></div>
-                    <div class="md:col-span-2"><strong class="text-navy-950">Orientador(a) Escolar Responsable:</strong> <span id="r-evaluator" class="text-slate-700 font-medium">--</span></div>
+                    <div><strong class="text-navy-950">Edad del Alumno:</strong> <span id="r-age" class="text-slate-700 font-medium font-sans">-- años</span></div>
+                    <div><strong class="text-navy-950">Baremos Normativos:</strong> <span id="r-gender" class="text-slate-700 font-medium font-sans">--</span></div>
+                    <div class="md:col-span-2"><strong class="text-navy-950">Orientador(a) Escolar Responsable:</strong> <span id="r-evaluator" class="text-slate-700 font-medium font-sans">--</span></div>
                     <div class="md:col-span-2 border-t border-slate-200 pt-2 mt-1">
                         <strong class="text-navy-950 block mb-1">Motivo de Canalización o Valoración:</strong>
-                        <span id="r-reason" class="text-slate-600 block text-xs leading-relaxed">--</span>
+                        <span id="r-reason" class="text-slate-600 block text-xs leading-relaxed font-sans">--</span>
                     </div>
                 </div>
 
                 <div class="space-y-8">
                     
-                    <!-- Validez de la prueba -->
                     <div>
                         <h4 class="text-sm font-bold uppercase tracking-wider text-navy-950 border-b-2 border-gold-600/50 pb-1 mb-3 font-sans flex items-center gap-2">
-                            I. Validez de la Evaluación e Coherencia de Respuesta
+                            I. Validez de la Evaluación y Coherencia de Respuesta
                         </h4>
                         <div id="ai-validity-output" class="text-slate-700 leading-relaxed text-sm text-justify font-serif">
                             <p class="text-slate-400 italic font-sans text-xs">Utiliza el botón superior de análisis inteligente para procesar y redactar de manera automática la actitud del alumno frente a la evaluación.</p>
                         </div>
                     </div>
 
-                    <!-- VALORACIÓN CLÍNICA (Sintomatología de Salud Mental) -->
+                    <!-- VALORACIÓN CLÍNICA -->
                     <div>
                         <h4 class="text-sm font-bold uppercase tracking-wider text-navy-950 border-b-2 border-gold-600/50 pb-1 mb-3 font-sans flex items-center gap-2">
                             II. Valoración Clínica de la Personalidad y Estado Emocional
@@ -594,7 +641,7 @@
                         </div>
                     </div>
 
-                    <!-- VALORACIÓN PSICOPEDAGÓGICA (Educativa y Aprendizaje) -->
+                    <!-- VALORACIÓN PSICOPEDAGÓGICA -->
                     <div>
                         <h4 class="text-sm font-bold uppercase tracking-wider text-navy-950 border-b-2 border-gold-600/50 pb-1 mb-3 font-sans flex items-center gap-2">
                             III. Valoración Psicopedagógica y Ajuste en Entorno Escolar
@@ -604,7 +651,6 @@
                         </div>
                     </div>
 
-                    <!-- Conclusión y Código de Alerta -->
                     <div class="bg-gold-50/50 p-5 rounded-lg border border-gold-200/50 font-sans">
                         <h5 class="text-xs font-bold text-gold-800 uppercase tracking-wider mb-2">Conclusiones Integrales e Hipótesis Diagnóstica</h5>
                         <div id="ai-diagnosis-output" class="text-slate-700 leading-relaxed text-xs italic font-serif">
@@ -612,7 +658,7 @@
                         </div>
                     </div>
 
-                    <!-- Intervenciones y Recomendaciones -->
+                    <!-- RECOMENDACIONES DE ADECUACIÓN -->
                     <div class="page-break pt-6">
                         <h4 class="text-sm font-bold uppercase tracking-wider text-navy-950 border-b-2 border-gold-600/50 pb-1 mb-3 font-sans flex items-center gap-2">
                             IV. Plan de Intervención y Adecuaciones Curriculares
@@ -629,9 +675,9 @@
                         
                         <!-- Firma Unificada Departamento Psicopedagógico Únicamente -->
                         <div class="flex justify-center text-center text-xs mt-6">
-                            <div class="flex flex-col items-center">
+                            <div class="flex flex-col items-center font-sans">
                                 <div class="w-72 border-b border-slate-400 h-20"></div>
-                                <span class="font-bold text-slate-800 mt-3 block uppercase tracking-wider text-sm font-sans">DEPARTAMENTO PSICOPEDAGÓGICO</span>
+                                <span class="font-bold text-navy-950 mt-3 block uppercase tracking-wider text-sm font-sans">DEPARTAMENTO PSICOPEDAGÓGICO</span>
                                 <span class="text-slate-400 text-xs font-sans">Firma y Sello de Validación Institucional</span>
                             </div>
                         </div>
@@ -641,8 +687,9 @@
             </div>
         </section>
 
+        <!-- SECCIÓN 5: Archivo de Expedientes Guardados -->
         <section id="section-archive" class="hidden space-y-6">
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 font-sans">
                 <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-4 mb-6 gap-4">
                     <div>
                         <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
@@ -653,12 +700,9 @@
                     </div>
                     <div class="flex items-center gap-2 w-full md:w-auto">
                         <div class="relative flex-grow md:flex-initial">
-                            <input type="text" id="archive-search-input" oninput="filterArchiveList()" placeholder="Buscar alumno o folio..." class="w-full md:w-80 bg-slate-50 focus:bg-white border border-slate-300 rounded-lg pl-9 pr-4 py-2 text-xs focus:ring-2 focus:ring-gold-500 outline-none transition-all">
+                            <input type="text" id="archive-search-input" oninput="window.filterArchiveList()" placeholder="Buscar alumno o folio..." class="w-full md:w-80 bg-slate-50 focus:bg-white border border-slate-300 rounded-lg pl-9 pr-4 py-2 text-xs focus:ring-2 focus:ring-gold-500 outline-none transition-all">
                             <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3 top-2.5 text-xs"></i>
                         </div>
-                        <button onclick="loadSavedReports()" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs transition-all flex items-center justify-center border border-slate-200" title="Actualizar Archivos">
-                            <i class="fa-solid fa-rotate-right"></i>
-                        </button>
                     </div>
                 </div>
 
@@ -666,13 +710,13 @@
                 <div id="full-archive-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
                 <!-- Estado Vacío -->
-                <div id="archive-empty-state" class="hidden text-center py-12 space-y-3">
+                <div id="archive-empty-state" class="text-center py-12 space-y-3">
                     <div class="p-4 bg-slate-100 text-slate-400 rounded-full w-16 h-16 flex items-center justify-center mx-auto text-xl">
                         <i class="fa-solid fa-box-archive"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-navy-950 text-sm">Sin expedientes en el filtro</h4>
-                        <p class="text-xs text-slate-500 max-w-xs mx-auto">No se encontraron alumnos que coincidan con la búsqueda o la base de datos está vacía.</p>
+                        <h4 class="font-bold text-navy-950 text-sm">Sin expedientes registrados</h4>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto">La base de datos se encuentra completamente vacía y lista para iniciar tus capturas.</p>
                     </div>
                 </div>
             </div>
@@ -680,31 +724,27 @@
 
     </main>
 
-    <!-- Pie de página institucional -->
-    <footer class="bg-navy-950 text-slate-400 py-4 text-center border-t border-navy-900 text-xs no-print">
-        <p>&copy; 2026 Departamento Psicopedagógico Institucional. Todos los derechos reservados.</p>
+    <!-- Pie de Página Institucional -->
+    <footer class="bg-navy-950 text-slate-400 py-4 text-center border-t border-navy-900 text-xs no-print mt-auto">
+        <p>&copy; 2026 Departamento Psicopedagógico Institucional CEUT. Todos los derechos reservados.</p>
     </footer>
 
+    <!-- LÓGICA CORE DE CALIFICACIÓN Y CLOUD STORAGE -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, collection, getDocs, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-        // Variables de Estado Clínico
         window.responses = Array(479).fill('U'); // Ítems 1 a 478
         window.chartInstance = null;
         window.tScores = {};
         window.rawScores = {};
         window.activeFocusIndex = 1;
         window.savedReports = [];
-        window.activeConfirmAction = null;
         let autosaveTimeout = null;
 
-        // Configuration variables with fallback capability
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mmpi-a-ceut';
-        const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
-        
-        const firebaseConfig = rawConfig ? JSON.parse(rawConfig) : {
+        // Configuración oficial de tu proyecto Firebase
+        const firebaseConfig = {
             apiKey: "AIzaSyDxTRPALjL6uFcJ4Wz-f72-L9ra4bLG6iE",
             authDomain: "mmpi-a-ceut.firebaseapp.com",
             projectId: "mmpi-a-ceut",
@@ -716,9 +756,8 @@
         let db = null;
         let auth = null;
         let currentUser = null;
-        let realtimeUnsubscribe = null;
 
-        // Baremos Reales para Adolescentes (MMPI-A)
+        // Baremos Reales para Adolescentes (MMPI-A) - Sin Corrección K
         const ADOLESCENT_NORMS = {
             male: {
                 L: { mean: 4.10, sd: 2.15 },
@@ -776,7 +815,7 @@
             F1: { V: [14, 23, 27, 31, 33, 34, 35, 48, 54, 56, 65, 75, 83, 112, 115, 156, 168, 184, 199, 202, 205, 218, 226, 244], F: [] },
             F2: { V: [251, 256, 269, 277, 281, 291, 303, 311, 323, 335, 343, 349, 351, 352, 355, 358, 360, 361, 363, 364, 370, 371, 372, 377, 381, 383, 395, 396, 399, 411, 415, 420, 422, 423, 425, 431], F: [] },
             K: { V: [96], F: [30, 39, 71, 84, 111, 124, 138, 147, 154, 175, 186, 193, 213, 224, 235, 243, 268, 272, 284, 290, 301, 313, 321, 332, 341, 354, 365, 376, 387, 401] },
-            Hs: { V: [18, 28, 39, 43, 53, 59, 97, 101, 111, 143, 153, 175, 179, 188, 191, 208, 243], F: [2, 3, 8, 10, 20, 47, 57, 130, 221] },
+            Hs: { V: [18, 28, 39, 43, 53, 59, 97, 101, 111, 143, 153, 175, 179, 191, 208, 243], F: [2, 3, 8, 10, 20, 47, 57, 130, 221] },
             D: { V: [5, 15, 18, 28, 36, 38, 41, 46, 51, 57, 58, 64, 76, 104, 110, 117, 118, 135, 142, 152, 165, 186, 191, 215, 222, 231, 233, 241, 251], F: [2, 9, 10, 20, 29, 33, 37, 43, 49, 75, 95, 120, 141, 143, 150, 153, 155] },
             Hy: { V: [11, 18, 23, 28, 39, 43, 53, 59, 97, 101, 111, 143, 153, 175, 179, 213, 224, 249], F: [2, 3, 7, 8, 9, 10, 14, 29, 47, 57, 95, 124, 136, 141, 147, 152, 155, 161, 168, 221] },
             Pd: { V: [17, 21, 22, 31, 32, 35, 38, 42, 54, 56, 67, 71, 82, 94, 102, 105, 113, 115, 137, 143, 155, 171, 181, 199, 201, 219, 225, 235], F: [9, 12, 34, 74, 83, 107, 122, 131, 136, 145, 150, 154, 161, 168, 173, 175, 179] },
@@ -788,56 +827,134 @@
             Si: { V: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350], F: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37] }
         };
 
+        function buildItemsGrid() {
+            const container = document.getElementById('items-grid-container');
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 1; i <= 478; i++) {
+                const node = document.createElement('button');
+                node.id = "item-node-" + i;
+                node.type = 'button';
+                node.onclick = () => toggleItemState(i);
+                node.className = "flex flex-col items-center justify-center p-1.5 rounded border transition-all text-center cursor-pointer select-none h-11 min-w-[45px] bg-white border-slate-200 text-slate-700 hover:border-slate-300";
+                
+                const numSpan = document.createElement('span');
+                numSpan.className = "text-[9px] text-slate-400 font-mono font-bold";
+                numSpan.innerText = i;
+                
+                const valSpan = document.createElement('span');
+                valSpan.id = "item-val-" + i;
+                valSpan.className = "text-xs font-black font-mono mt-0.5";
+                valSpan.innerText = window.responses[i] === 'U' ? '?' : window.responses[i];
+                
+                node.appendChild(numSpan);
+                node.appendChild(valSpan);
+                container.appendChild(node);
+                
+                updateItemStyle(i, window.responses[i]);
+            }
+        }
+
+        function toggleItemState(index) {
+            window.activeFocusIndex = index;
+            const current = window.responses[index];
+            let next = 'U';
+            if (current === 'U') next = 'V';
+            else if (current === 'V') next = 'F';
+            else if (current === 'F') next = 'U';
+            
+            updateItemValue(index, next);
+            processAllCalculations();
+            triggerAutosave();
+        }
+
+        function updateItemValue(index, val) {
+            window.responses[index] = val;
+            const valSpan = document.getElementById("item-val-" + index);
+            if (valSpan) {
+                valSpan.innerText = val === 'U' ? '?' : val;
+            }
+            updateItemStyle(index, val);
+        }
+
+        function updateItemStyle(index, val) {
+            const node = document.getElementById("item-node-" + index);
+            if (!node) return;
+            
+            node.className = "flex flex-col items-center justify-center p-1.5 rounded border transition-all text-center cursor-pointer select-none h-11 min-w-[45px]";
+            
+            if (val === 'V') {
+                node.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'hover:bg-emerald-100');
+            } else if (val === 'F') {
+                node.classList.add('bg-red-50', 'border-red-300', 'text-red-800', 'hover:bg-red-100');
+            } else {
+                node.classList.add('bg-white', 'border-slate-200', 'text-slate-700', 'hover:border-slate-300');
+            }
+            
+            if (window.activeFocusIndex === index) {
+                node.classList.add('ring-4', 'ring-gold-500', 'border-gold-500');
+            }
+        }
+
         async function initFirebase() {
             try {
+                // Inicialización correcta usando la API Modular de Firebase v10
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
                 auth = getAuth(app);
 
-                // Safe extraction of __initial_auth_token following developer principles
-                const customToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-                if (customToken) {
-                    await signInWithCustomToken(auth, customToken);
-                } else {
-                    await signInAnonymously(auth);
+                try {
+                    const credential = await signInAnonymously(auth);
+                    currentUser = credential.user;
+                    updateCloudStatus(true);
+                    
+                    const restrictedBanner = document.getElementById('firebase-restricted-warning');
+                    if (restrictedBanner) restrictedBanner.classList.add('hidden');
+
+                    window.showToast("Conexión activa con el servidor psicopedagógico (Nube).", "success");
+                    setupRealtimeListener();
+                } catch (authError) {
+                    console.error("Fallo de autenticación anónima:", authError);
+                    updateCloudStatus(false);
+
+                    if (authError.code === 'auth/admin-restricted-operation') {
+                        const restrictedBanner = document.getElementById('firebase-restricted-warning');
+                        if (restrictedBanner) {
+                            restrictedBanner.classList.remove('hidden');
+                        }
+                        window.showToast("Firebase bloqueado: Restricción de acceso anónimo activa.", "error");
+                    } else {
+                        window.showToast("La nube rechazó las credenciales. Modo local activo.", "info");
+                    }
+                    loadSavedReportsFromLocalStorage();
                 }
 
-                onAuthStateChanged(auth, (user) => {
-                    if (user) {
-                        currentUser = user;
-                        updateCloudStatus(true);
-                        showToast("Conexión con el servidor psicopedagógico activa.", "success");
-                        setupRealtimeListener();
-                    } else {
-                        currentUser = null;
-                        updateCloudStatus(false);
-                    }
-                });
-
             } catch (error) {
-                console.error("Fallo al autenticar Firebase:", error);
+                console.error("Fallo general al iniciar Firebase:", error);
                 updateCloudStatus(false);
-                showToast("Ejecutando en base local.", "info");
-                seedMockDatabase();
+                window.showToast("Conectando en base de contingencia local.", "info");
+                loadSavedReportsFromLocalStorage();
             }
         }
 
         function setupRealtimeListener() {
             if (!db || !currentUser) return;
             
-            // STRICT PATHS RULE 1: /artifacts/{appId}/users/{userId}/{collectionName}
-            const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'evaluaciones');
+            // Suscripción reactiva en tiempo real
+            const colRef = collection(db, 'artifacts', 'mmpi-a-ceut', 'users', currentUser.uid, 'evaluaciones');
             
-            realtimeUnsubscribe = onSnapshot(colRef, (snapshot) => {
+            onSnapshot(colRef, (snapshot) => {
                 const list = [];
                 snapshot.forEach((doc) => {
                     list.push(doc.data());
                 });
                 window.savedReports = list;
+                localStorage.setItem('mmpi_saved_reports', JSON.stringify(list));
                 renderArchiveUI();
             }, (error) => {
-                console.error("Error en tiempo real:", error);
-                showToast("Error de sincronización con la bandeja.", "error");
+                console.error("Fallo de suscripción en tiempo real:", error);
+                window.showToast("Ejecutando bandeja en modo de contingencia local.", "info");
+                loadSavedReportsFromLocalStorage();
             });
         }
 
@@ -852,23 +969,23 @@
             if (connected) {
                 badge.className = "flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider rounded-full transition-all duration-300";
                 dot.className = "w-2 h-2 bg-emerald-500 rounded-full animate-pulse";
-                txt.innerText = "Nube Conectada (" + appId + ")";
+                txt.innerText = "Nube Conectada";
                 if (autosaveText) {
-                    autosaveText.innerText = "Cambios guardados automáticamente en tu servidor en la nube.";
-                    autosaveText.className = "font-medium text-slate-600";
+                    autosaveText.innerText = "Cambios guardados en vivo en tu base de datos de la nube.";
+                    autosaveText.className = "font-medium text-slate-600 text-xs";
                 }
             } else {
-                badge.className = "flex items-center gap-2 px-3 py-1 bg-red-500/10 border border-red-500/20 text-red-400 text-[10px] font-bold uppercase tracking-wider rounded-full transition-all duration-300";
-                dot.className = "w-2 h-2 bg-red-500 rounded-full";
-                txt.innerText = "Ejecutando en Modo Local";
+                badge.className = "flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[10px] font-bold uppercase tracking-wider rounded-full transition-all duration-300";
+                dot.className = "w-2 h-2 bg-amber-500 rounded-full";
+                txt.innerText = "Guardado Local Activo";
                 if (autosaveText) {
-                    autosaveText.innerText = "La nube está desconectada. El progreso actual se conserva localmente en el navegador.";
-                    autosaveText.className = "font-medium text-red-500";
+                    autosaveText.innerText = "Sin conexión en la nube. Tus datos se guardan de forma local en tu navegador.";
+                    autosaveText.className = "font-medium text-amber-600 text-xs";
                 }
             }
         }
 
-        window.triggerAutosave = function() {
+        function triggerAutosave() {
             const name = document.getElementById('patient-name').value.trim();
             const expId = document.getElementById('patient-id').value.trim();
             
@@ -876,70 +993,43 @@
 
             const autosaveText = document.getElementById('cloud-sync-text');
             if (autosaveText) {
-                autosaveText.innerText = "Sincronizando cambios con la nube...";
-                autosaveText.className = "font-medium text-amber-500 animate-pulse";
+                autosaveText.innerText = "Sincronizando cambios en curso...";
+                autosaveText.className = "font-medium text-amber-500 animate-pulse text-xs";
             }
 
             clearTimeout(autosaveTimeout);
-            autosaveTimeout = setTimeout(async () => {
-                await saveCurrentReportToDB(false);
+            autosaveTimeout = setTimeout(() => {
+                saveCurrentReportToDB(false);
             }, 1500); 
         }
 
-        function seedMockDatabase() {
-            window.savedReports = [
-                {
-                    id: "EXP-PP-2026-DEMO-A",
-                    nombre: "Luis Fernando Alanís",
-                    edad: "16",
-                    genero: "male",
-                    evaluador: "Lic. Claudia Domínguez Ortiz",
-                    motivo: "Bajo rendimiento, apatía extrema en el salón de clases y sospechas de depresión.",
-                    fechaGuardado: new Date(Date.now() - 86400000 * 2).toISOString(),
-                    tScores: { L: 45, F1: 78, F2: 65, K: 40, Hs: 50, D: 72, Hy: 55, Pd: 68, Mf: 45, Pa: 58, Pt: 74, Sc: 80, Ma: 42, Si: 66 },
-                    respuestas: Array(479).fill('U')
-                },
-                {
-                    id: "EXP-PP-2026-DEMO-B",
-                    nombre: "Sofía Medina Ruiz",
-                    edad: "14",
-                    genero: "female",
-                    evaluador: "Lic. Claudia Domínguez Ortiz",
-                    motivo: "Crisis de ansiedad severas reportadas durante períodos de exámenes semestrales.",
-                    fechaGuardado: new Date(Date.now() - 86400000 * 5).toISOString(),
-                    tScores: { L: 52, F1: 58, F2: 50, K: 48, Hs: 62, D: 60, Hy: 65, Pd: 48, Mf: 52, Pa: 50, Pt: 78, Sc: 54, Ma: 50, Si: 45 },
-                    respuestas: Array(479).fill('U')
-                }
-            ];
-            renderArchiveUI();
-        }
-
-        window.showToast = function(message, type = "info") {
+        function showToast(message, type) {
+            type = type || "info";
             const container = document.getElementById('toast-container');
             if (!container) return;
             const toast = document.createElement('div');
-            toast.className = `p-4 rounded-lg shadow-lg text-white text-xs font-bold transition-all duration-300 transform translate-y-2 pointer-events-auto flex items-center gap-2 max-w-sm`;
+            toast.className = "p-4 rounded-lg shadow-lg text-white text-xs font-bold transition-all duration-300 transform translate-y-2 pointer-events-auto flex items-center gap-2 max-w-sm z-50";
             
             if (type === "success") {
                 toast.classList.add("bg-navy-950", "border-l-4", "border-emerald-500");
-                toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> <span>${message}</span>`;
+                toast.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i> <span>' + message + '</span>';
             } else if (type === "error") {
                 toast.classList.add("bg-red-950", "border-l-4", "border-red-500");
-                toast.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-400"></i> <span>${message}</span>`;
+                toast.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-red-400"></i> <span>' + message + '</span>';
             } else {
                 toast.classList.add("bg-navy-800", "border-l-4", "border-gold-500");
-                toast.innerHTML = `<i class="fa-solid fa-bell text-gold-400"></i> <span>${message}</span>`;
+                toast.innerHTML = '<i class="fa-solid fa-bell text-gold-400"></i> <span>' + message + '</span>';
             }
 
             container.appendChild(toast);
             setTimeout(() => {
                 toast.classList.remove('translate-y-2');
                 toast.classList.add('opacity-0', '-translate-y-2');
-                setTimeout(() => toast.remove(), 300);
+                setTimeout(() => { toast.remove(); }, 300);
             }, 4000);
         }
 
-        window.triggerConfirmModal = function(title, message, onOk) {
+        function triggerConfirmModal(title, message, onOk) {
             const modal = document.getElementById('custom-confirm-modal');
             const titleEl = document.getElementById('confirm-title');
             const msgEl = document.getElementById('confirm-message');
@@ -963,35 +1053,36 @@
             cancelBtn.onclick = cleanup;
         }
 
-        window.triggerResetConfirmation = function() {
+        function triggerResetConfirmation() {
             triggerConfirmModal(
                 "¿Vaciar Cuadernillo?",
-                "Se borrarán todas las respuestas virtuales capturadas y se regenerará un nuevo folio de expediente para este alumno.",
+                "Se borrarán todas las respuestas virtuales capturadas y se generará un nuevo folio de expediente para este alumno.",
                 () => { resetAllData(); }
             );
         }
 
-        window.generateUniqueFolio = function() {
+        function generateUniqueFolio() {
             const year = new Date().getFullYear();
             const randomChars = Math.random().toString(36).substring(2, 6).toUpperCase();
             const randomNum = Math.floor(1000 + Math.random() * 9000);
-            const generatedFolio = `EXP-PP-${year}-${randomChars}-${randomNum}`;
+            const generatedFolio = "EXP-PP-" + year + "-" + randomChars + "-" + randomNum;
             
             const field = document.getElementById('patient-id');
             if (field) {
                 field.value = generatedFolio;
             }
-            showToast(`Nuevo Folio de Expediente Generado: ${generatedFolio}`, "info");
+            window.showToast("Nuevo Folio de Expediente Generado: " + generatedFolio, "info");
             triggerAutosave();
             return generatedFolio;
         }
 
-        window.saveCurrentReportToDB = async function(showAlert = true) {
+        async function saveCurrentReportToDB(showAlert) {
+            if (showAlert === undefined) showAlert = true;
             const name = document.getElementById('patient-name').value.trim();
             const expId = document.getElementById('patient-id').value.trim();
             
             if (!name || !expId) {
-                if (showAlert) showToast("El alumno requiere nombre y un folio asignado.", "error");
+                if (showAlert) window.showToast("El alumno requiere nombre y un folio asignado.", "error");
                 return;
             }
 
@@ -1015,58 +1106,51 @@
                 }
             };
 
+            // Guardar localmente primero (Consistencia garantizada)
+            saveLocalFallback(evalDoc, false);
+
             if (db && currentUser) {
                 try {
-                    // STRICT PATHS RULE 1: doc(db, 'artifacts', appId, 'users', userId, collectionName, documentId)
-                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'evaluaciones', expId);
+                    const docRef = doc(db, 'artifacts', 'mmpi-a-ceut', 'users', currentUser.uid, 'evaluaciones', expId);
                     await setDoc(docRef, evalDoc);
                     updateCloudStatus(true);
-                    if (showAlert) showToast("Expediente escolar sincronizado en la nube.", "success");
-                    
-                    if (!realtimeUnsubscribe) {
-                        loadSavedReports();
-                    }
+                    if (showAlert) window.showToast("Expediente escolar guardado en la nube.", "success");
                 } catch (err) {
                     console.error("Error guardando en Firestore:", err);
                     updateCloudStatus(false);
-                    saveLocalFallback(evalDoc, showAlert);
+                    if (showAlert) window.showToast("No se pudo subir a la nube. Guardado de forma local.", "info");
                 }
             } else {
-                saveLocalFallback(evalDoc, showAlert);
+                updateCloudStatus(false);
+                if (showAlert) window.showToast("Guardado local activo.", "success");
             }
         }
 
         function saveLocalFallback(evalDoc, showAlert) {
-            const idx = window.savedReports.findIndex(x => x.id === evalDoc.id);
+            const idx = window.savedReports.findIndex((x) => x.id === evalDoc.id);
             if (idx >= 0) {
                 window.savedReports[idx] = evalDoc;
             } else {
                 window.savedReports.push(evalDoc);
             }
-            if (showAlert) showToast("Sincronización offline: Expediente guardado en caché del navegador.", "success");
+            localStorage.setItem('mmpi_saved_reports', JSON.stringify(window.savedReports));
+            if (showAlert) window.showToast("Expediente guardado localmente.", "success");
             renderArchiveUI();
         }
 
-        window.loadSavedReports = async function() {
-            if (!db || !currentUser) {
-                renderArchiveUI();
-                return;
-            }
+        function loadSavedReportsFromLocalStorage() {
             try {
-                // STRICT PATHS RULE 1: collection(db, 'artifacts', appId, 'users', userId, collectionName)
-                const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'evaluaciones');
-                const querySnapshot = await getDocs(colRef);
-                const list = [];
-                querySnapshot.forEach((doc) => {
-                    list.push(doc.data());
-                });
-                window.savedReports = list;
-                renderArchiveUI();
-            } catch (err) {
-                console.error("Fallo recuperando Firestore:", err);
-                showToast("Sincronización de lectura fallida. Usando caché local.", "error");
-                renderArchiveUI();
+                const stored = localStorage.getItem('mmpi_saved_reports');
+                if (stored) {
+                    window.savedReports = JSON.parse(stored);
+                } else {
+                    window.savedReports = [];
+                }
+            } catch (e) {
+                console.error("Fallo al leer LocalStorage:", e);
+                window.savedReports = [];
             }
+            renderArchiveUI();
         }
 
         function renderArchiveUI() {
@@ -1087,9 +1171,9 @@
             emptyState.classList.add('hidden');
             container.innerHTML = '';
 
-            const term = document.getElementById('archive-search-input').value.toLowerCase();
+            const term = (document.getElementById('archive-search-input')?.value || '').toLowerCase();
 
-            const filtered = window.savedReports.filter(rep => {
+            const filtered = window.savedReports.filter((rep) => {
                 return rep.nombre.toLowerCase().includes(term) || rep.id.toLowerCase().includes(term);
             });
 
@@ -1098,25 +1182,26 @@
                 return;
             }
 
-            filtered.forEach(rep => {
+            filtered.forEach((rep) => {
                 const repDate = new Date(rep.fechaGuardado).toLocaleDateString('es-MX', {
                     day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
                 });
 
+                // Detectar elevaciones clínicas de alerta
                 const elevations = [];
                 const clinicalKeys = ['Hs', 'D', 'Hy', 'Pd', 'Pa', 'Pt', 'Sc', 'Ma', 'Si'];
-                clinicalKeys.forEach(k => {
+                clinicalKeys.forEach((k) => {
                     if (rep.tScores && rep.tScores[k] >= 65) {
                         elevations.push(k);
                     }
                 });
 
-                let alertBadgesHTML = elevations.map(e => `
-                    <span class="px-1.5 py-0.5 bg-red-100 border border-red-200 text-red-800 text-[10px] font-black rounded">${e}</span>
-                `).join('');
+                let alertBadgesHTML = elevations.map((e) => {
+                    return '<span class="px-1.5 py-0.5 bg-red-100 border border-red-200 text-red-800 text-[10px] font-black rounded">' + e + '</span>';
+                }).join('');
 
                 if (elevations.length === 0) {
-                    alertBadgesHTML = `<span class="text-emerald-700 text-[10px] font-bold italic flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Sin riesgo</span>`;
+                    alertBadgesHTML = '<span class="text-emerald-700 text-[10px] font-bold italic flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Sin riesgo clínico</span>';
                 }
 
                 const card = document.createElement('div');
@@ -1130,45 +1215,46 @@
                         <h4 class="font-bold text-navy-950 text-sm tracking-tight">${rep.nombre}</h4>
                         <p class="text-[10px] text-slate-500 font-mono">Folio: ${rep.id}</p>
                     </div>
-
                     <div class="border-t border-b border-slate-200/60 py-2">
                         <span class="text-[10px] font-bold text-slate-400 block uppercase tracking-wider mb-1 font-sans">Elevaciones Clínicas (T &ge; 65):</span>
-                        <div class="flex flex-wrap gap-1">
-                            ${alertBadgesHTML}
-                        </div>
+                        <div class="flex flex-wrap gap-1">${alertBadgesHTML}</div>
                     </div>
-
                     <div class="flex justify-between items-center gap-1 pt-1">
-                        <button onclick="restoreSavedReport('${rep.id}')" class="px-3 py-1.5 bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold rounded-lg text-xs transition-all flex items-center gap-1">
+                        <button id="restore-btn-${rep.id}" class="px-3 py-1.5 bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold rounded-lg text-xs transition-all flex items-center gap-1">
                             <i class="fa-solid fa-file-arrow-up"></i> Cargar
                         </button>
-                        <button onclick="downloadBackupJSONForSingle('${rep.id}')" class="p-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs transition-all" title="Exportar Archivo">
+                        <button id="backup-btn-${rep.id}" class="p-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs transition-all" title="Exportar Archivo">
                             <i class="fa-solid fa-file-export"></i>
                         </button>
-                        <button onclick="confirmReportDelete('${rep.id}')" class="px-2.5 py-1.5 bg-red-50 hover:bg-red-600 hover:text-white text-red-600 font-bold rounded-lg text-xs transition-all">
+                        <button id="delete-btn-${rep.id}" class="px-2.5 py-1.5 bg-red-50 hover:bg-red-600 hover:text-white text-red-600 font-bold rounded-lg text-xs transition-all">
                             <i class="fa-solid fa-trash-can"></i> Eliminar
                         </button>
                     </div>
                 `;
                 container.appendChild(card);
+
+                // Asignar controladores de eventos nativos
+                document.getElementById(`restore-btn-${rep.id}`).onclick = () => window.restoreSavedReport(rep.id);
+                document.getElementById(`backup-btn-${rep.id}`).onclick = () => window.downloadBackupJSONForSingle(rep.id);
+                document.getElementById(`delete-btn-${rep.id}`).onclick = () => window.confirmReportDelete(rep.id);
             });
         }
 
-        window.filterArchiveList = function() {
+        function filterArchiveList() {
             renderArchiveUI();
         }
 
-        window.restoreSavedReport = function(id) {
-            const data = window.savedReports.find(x => x.id === id);
+        function restoreSavedReport(id) {
+            const data = window.savedReports.find((x) => x.id === id);
             if (data) {
                 applyDataToUI(data);
-                showToast(`Expediente de ${data.nombre} restaurado de la nube.`, "success");
+                window.showToast("Expediente de " + data.nombre + " restaurado con éxito.", "success");
             } else {
-                showToast("No se pudo ubicar el expediente.", "error");
+                window.showToast("No se pudo ubicar el expediente.", "error");
             }
         }
 
-        window.confirmReportDelete = function(id) {
+        function confirmReportDelete(id) {
             triggerConfirmModal(
                 "¿Eliminar Expediente?",
                 "Se borrará de forma permanente el expediente con folio " + id + " de la base psicopedagógica.",
@@ -1179,35 +1265,35 @@
         async function executeReportDelete(id) {
             if (db && currentUser) {
                 try {
-                    // STRICT PATHS RULE 1: doc(db, 'artifacts', appId, 'users', userId, collectionName, documentId)
-                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'evaluaciones', id);
+                    const docRef = doc(db, 'artifacts', 'mmpi-a-ceut', 'users', currentUser.uid, 'evaluaciones', id);
                     await deleteDoc(docRef);
                 } catch (err) {
-                    console.error(err);
+                    console.error("Error al borrar de Firestore:", err);
                 }
             }
 
-            window.savedReports = window.savedReports.filter(x => x.id !== id);
-            showToast("Expediente escolar removido permanentemente.", "info");
+            window.savedReports = window.savedReports.filter((x) => x.id !== id);
+            localStorage.setItem('mmpi_saved_reports', JSON.stringify(window.savedReports));
+            window.showToast("Expediente escolar removido permanentemente.", "info");
             renderArchiveUI();
         }
 
-        window.downloadBackupJSONForSingle = function(id) {
-            const item = window.savedReports.find(x => x.id === id);
+        function downloadBackupJSONForSingle(id) {
+            const item = window.savedReports.find((x) => x.id === id);
             if (!item) return;
 
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(item));
             const anchor = document.createElement('a');
             anchor.setAttribute("href", dataStr);
-            anchor.setAttribute("download", `MMPIA_EXP_${item.nombre.replace(/\s+/g, '_')}_${item.id}.json`);
+            anchor.setAttribute("download", "MMPIA_EXP_" + item.nombre.replace(/\s+/g, '_') + "_" + item.id + ".json");
             document.body.appendChild(anchor);
             anchor.click();
             anchor.remove();
-            showToast("Expediente de respaldo exportado.", "success");
+            window.showToast("Expediente de respaldo exportado.", "success");
         }
 
-        window.downloadBackupJSON = function() {
-            const name = document.getElementById('patient-name').value.trim() || 'Estudiante_A';
+        function downloadBackupJSON() {
+            const name = document.getElementById('patient-name').value.trim() || 'Estudiante';
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({
                 nombre: name,
                 id: document.getElementById('patient-id').value,
@@ -1221,25 +1307,25 @@
 
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `MMPIA_RESPALDO_${name.replace(/\s+/g, '_')}.json`);
+            downloadAnchor.setAttribute("download", "MMPIA_RESPALDO_" + name.replace(/\s+/g, '_') + ".json");
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
-            showToast("Expediente de respaldo descargado.", "success");
+            window.showToast("Expediente de respaldo descargado.", "success");
         }
 
-        window.uploadBackupJSON = function(event) {
+        function uploadBackupJSON(event) {
             const file = event.target.files[0];
             if (!file) return;
 
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = (e) => {
                 try {
                     const data = JSON.parse(e.target.result);
                     applyDataToUI(data);
-                    showToast("Copia física restaurada con éxito.", "success");
+                    window.showToast("Copia física restaurada con éxito.", "success");
                 } catch (err) {
-                    showToast("Estructura de respaldo ilegible.", "error");
+                    window.showToast("Estructura de respaldo ilegible.", "error");
                 }
             };
             reader.readAsText(file);
@@ -1281,114 +1367,16 @@
             switchTab('inputs');
         }
 
-        window.handleLogoError = function(imgElement) {
-            const container = imgElement.parentElement;
-            if (container) {
-                container.innerHTML = `
-                    <svg class="w-12 h-12 text-navy-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                    </svg>
-                `;
-            }
-        }
-
-        window.addEventListener('load', function() {
-            buildItemsGrid();
-            processAllCalculations();
-            
-            const patientIdField = document.getElementById('patient-id');
-            if (patientIdField && !patientIdField.value) {
-                window.generateUniqueFolio();
-            }
-            
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('report-date').innerText = "Fecha de Emisión: " + new Date().toLocaleDateString('es-MX', options);
-
-            document.addEventListener('keydown', handleKeyboardInput);
-
-            // Recuperar API Key guardada de Gemini
-            const savedKey = localStorage.getItem('mmpi_a_gemini_key') || '';
-            const keyField = document.getElementById('gemini-api-key');
-            if (keyField) {
-                keyField.value = savedKey;
-            }
-            
-            initFirebase();
-        });
-
-        window.toggleApiKeyVisibility = function() {
-            const keyInput = document.getElementById('gemini-api-key');
-            const eyeIcon = document.getElementById('eye-icon');
-            if (keyInput.type === 'password') {
-                keyInput.type = 'text';
-                eyeIcon.className = 'fa-solid fa-eye-slash text-xs';
-            } else {
-                keyInput.type = 'password';
-                eyeIcon.className = 'fa-solid fa-eye text-xs';
-            }
-        }
-
-        // Escuchar cambios de clave e indexarlos en LocalStorage
-        document.getElementById('gemini-api-key').addEventListener('input', (e) => {
-            localStorage.setItem('mmpi_a_gemini_key', e.target.value.trim());
-        });
-
-        function buildItemsGrid() {
-            const container = document.getElementById('items-grid-container');
-            if (!container) return;
-            container.innerHTML = '';
-            
-            for (let i = 1; i <= 478; i++) {
-                const itemDiv = document.createElement('div');
-                itemDiv.id = `item-node-${i}`;
-                itemDiv.className = "p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg flex flex-col items-center justify-between transition-all cursor-pointer select-none text-slate-700";
-                itemDiv.setAttribute('onclick', `toggleItemState(${i})`);
-                
-                itemDiv.innerHTML = `
-                    <span class="text-[9px] text-slate-400 font-bold block">#${i}</span>
-                    <span id="item-val-${i}" class="text-xs font-black block mt-0.5 text-slate-400">-</span>
-                `;
-                container.appendChild(itemDiv);
-            }
-        }
-
-        window.toggleItemState = function(itemNum) {
-            const current = window.responses[itemNum];
-            if (current === 'U') {
-                updateItemValue(itemNum, 'V');
-            } else if (current === 'V') {
-                updateItemValue(itemNum, 'F');
-            } else {
-                updateItemValue(itemNum, 'U');
-            }
-            processAllCalculations();
-            triggerAutosave();
-        }
-
-        window.updateItemValue = function(itemNum, val) {
-            const node = document.getElementById(`item-node-${itemNum}`);
-            const valSpan = document.getElementById(`item-val-${itemNum}`);
-            if (!node || !valSpan) return;
-
-            window.responses[itemNum] = val;
-            
-            if (val === 'V') {
-                node.className = "p-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg flex flex-col items-center justify-between transition-all cursor-pointer select-none text-emerald-800 ring-2 ring-emerald-500/20";
-                valSpan.innerText = "V";
-            } else if (val === 'F') {
-                node.className = "p-2 bg-red-50 hover:bg-red-100 border border-red-300 rounded-lg flex flex-col items-center justify-between transition-all cursor-pointer select-none text-red-800 ring-2 ring-red-500/20";
-                valSpan.innerText = "F";
-            } else {
-                node.className = "p-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg flex flex-col items-center justify-between transition-all cursor-pointer select-none text-slate-700";
-                valSpan.innerText = "-";
-            }
-        }
-
         function handleKeyboardInput(e) {
             const quickActive = document.getElementById('quick-keyboard-active').checked;
             const tabHidden = document.getElementById('section-reactivos').classList.contains('hidden');
             
             if (!quickActive || tabHidden) return;
+
+            // Evitar conflictos con elementos de texto activos
+            if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') {
+                return;
+            }
 
             const key = e.key.toUpperCase();
             if (key === 'V' || key === 'T' || key === '1') {
@@ -1433,50 +1421,51 @@
         }
 
         function addHighlight(index) {
-            const node = document.getElementById(`item-node-${index}`);
+            const node = document.getElementById("item-node-" + index);
             if (node) {
                 node.classList.add('ring-4', 'ring-gold-500', 'border-gold-500');
             }
         }
 
         function removeHighlight(index) {
-            const node = document.getElementById(`item-node-${index}`);
+            const node = document.getElementById("item-node-" + index);
             if (node) {
                 node.classList.remove('ring-4', 'ring-gold-500', 'border-gold-500');
             }
         }
 
         function scrollToActiveNode() {
-            const activeNode = document.getElementById(`item-node-${window.activeFocusIndex}`);
+            const activeNode = document.getElementById("item-node-" + window.activeFocusIndex);
             if (activeNode) {
                 activeNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
 
-        window.processAllCalculations = function() {
+        function processAllCalculations() {
             const gender = document.getElementById('patient-gender').value;
 
             window.rawScores = {
                 L: 0, F1: 0, F2: 0, K: 0, Hs: 0, D: 0, Hy: 0, Pd: 0, Mf: 0, Pa: 0, Pt: 0, Sc: 0, Ma: 0, Si: 0
             };
 
-            for (let scale in SCORING_KEYS) {
+            for (const scale in SCORING_KEYS) {
                 const keys = SCORING_KEYS[scale];
-                keys.V.forEach(itemNum => {
+                keys.V.forEach((itemNum) => {
                     if (itemNum <= 478 && window.responses[itemNum] === 'V') window.rawScores[scale]++;
                 });
-                keys.F.forEach(itemNum => {
+                keys.F.forEach((itemNum) => {
                     if (itemNum <= 478 && window.responses[itemNum] === 'F') window.rawScores[scale]++;
                 });
             }
 
             const normSet = ADOLESCENT_NORMS[gender];
-            for (let scale in window.rawScores) {
+            for (const scale in window.rawScores) {
                 const mean = normSet[scale].mean;
                 const sd = normSet[scale].sd;
                 const rawVal = window.rawScores[scale];
 
-                let tVal = 50 + 10 * ((rawVal - mean) / sd);
+                // Puntuación T lineal estándar oficial
+                const tVal = 50 + 10 * ((rawVal - mean) / sd);
                 window.tScores[scale] = Math.max(30, Math.min(110, Math.round(tVal)));
             }
 
@@ -1505,22 +1494,22 @@
             const statsF = document.getElementById('stats-f');
             const progBar = document.getElementById('stats-progress-bar');
 
-            if (statsAns) statsAns.innerText = `${answered} / 478`;
+            if (statsAns) statsAns.innerText = answered + " / 478";
             if (statsV) statsV.innerText = vCount;
             if (statsF) statsF.innerText = fCount;
             
             if (progBar) {
                 const percentage = Math.round((answered / 478) * 100);
-                progBar.style.width = `${percentage}%`;
+                progBar.style.width = percentage + "%";
             }
         }
 
-        window.loadBulkAnswers = function() {
+        function loadBulkAnswers() {
             const rawText = document.getElementById('bulk-answers-input').value;
             if (!rawText) return;
 
             let cleanSeq = rawText.toUpperCase().replace(/[^VF,]/g, '').split(/[,]?/);
-            cleanSeq = cleanSeq.filter(x => x === 'V' || x === 'F');
+            cleanSeq = cleanSeq.filter((x) => x === 'V' || x === 'F');
 
             const limit = Math.min(cleanSeq.length, 478);
             for (let i = 0; i < limit; i++) {
@@ -1529,16 +1518,16 @@
             
             processAllCalculations();
             triggerAutosave();
-            showToast(`Secuencia procesada: ${limit} reactivos vaciados.`, "success");
+            window.showToast("Secuencia procesada: " + limit + " reactivos vaciados.", "success");
         }
 
-        window.fillAllResponses = function(val) {
+        function fillAllResponses(val) {
             for (let i = 1; i <= 478; i++) {
                 updateItemValue(i, val);
             }
             processAllCalculations();
             triggerAutosave();
-            showToast(`Todos los reactivos se marcaron como ${val === 'V' ? 'Verdadero' : 'Falso'}.`, "info");
+            window.showToast("Todos los reactivos se marcaron como " + (val === 'V' ? 'Verdadero' : 'Falso') + ".", "info");
         }
 
         function renderScoresTable() {
@@ -1548,7 +1537,7 @@
 
             const order = ['L', 'F1', 'F2', 'K', 'Hs', 'D', 'Hy', 'Pd', 'Mf', 'Pa', 'Pt', 'Sc', 'Ma', 'Si'];
 
-            order.forEach(scale => {
+            order.forEach((scale) => {
                 const tVal = window.tScores[scale];
                 const raw = window.rawScores[scale];
 
@@ -1588,7 +1577,7 @@
             if (!chartCanvas) return;
             const ctx = chartCanvas.getContext('2d');
             const labels = ['L', 'F1', 'F2', 'K', 'Hs', 'D', 'Hy', 'Pd', 'Mf', 'Pa', 'Pt', 'Sc', 'Ma', 'Si'];
-            const data = labels.map(s => window.tScores[s]);
+            const data = labels.map((s) => window.tScores[s]);
 
             if (window.chartInstance) {
                 window.chartInstance.destroy();
@@ -1650,7 +1639,7 @@
             });
         }
 
-        window.switchTab = function(tabId) {
+        function switchTab(tabId) {
             document.getElementById('section-inputs').classList.add('hidden');
             document.getElementById('section-reactivos').classList.add('hidden');
             document.getElementById('section-results').classList.add('hidden');
@@ -1663,8 +1652,8 @@
             document.getElementById('tab-btn-report').className = "py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none transition-all";
             document.getElementById('tab-btn-archive').className = "py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none transition-all relative";
 
-            document.getElementById(`section-${tabId}`).classList.remove('hidden');
-            document.getElementById(`tab-btn-${tabId}`).className = "py-3 px-5 text-sm font-semibold border-b-2 border-gold-600 text-navy-900 focus:outline-none flex items-center gap-2 transition-all relative";
+            document.getElementById("section-" + tabId).classList.remove('hidden');
+            document.getElementById("tab-btn-" + tabId).className = "py-3 px-5 text-sm font-semibold border-b-2 border-gold-600 text-navy-900 focus:outline-none flex items-center gap-2 transition-all relative";
 
             if (tabId === 'results' || tabId === 'report') {
                 document.getElementById('r-name').innerText = document.getElementById('patient-name').value || 'Sin Registro';
@@ -1680,93 +1669,55 @@
             }
         }
 
-        window.loadScenario = function(type) {
-            window.responses = Array(479).fill('U');
-
-            if (type === 'normal') {
-                document.getElementById('patient-name').value = "Eduardo Ruiz Méndez";
-                document.getElementById('patient-gender').value = "male";
-                document.getElementById('patient-age').value = "15";
-                document.getElementById('patient-id').value = "EXP-PP-2026-SA-32";
-
-                for (let i = 1; i <= 478; i++) {
-                    window.responses[i] = Math.random() > 0.4 ? 'F' : 'V';
-                }
-                SCORING_KEYS.L.F.slice(0, 10).forEach(idx => { if (idx <= 478) window.responses[idx] = 'F'; });
-                SCORING_KEYS.F1.V.slice(0, 2).forEach(idx => { if (idx <= 478) window.responses[idx] = 'V'; });
-                SCORING_KEYS.K.F.slice(0, 10).forEach(idx => { if (idx <= 478) window.responses[idx] = 'F'; });
-
-            } else if (type === 'anxious') {
-                document.getElementById('patient-name').value = "Mariana Alarcón Solís";
-                document.getElementById('patient-gender').value = "female";
-                document.getElementById('patient-age').value = "16";
-                document.getElementById('patient-id').value = "EXP-PP-2026-AN-89";
-
-                for (let i = 1; i <= 478; i++) {
-                    window.responses[i] = Math.random() > 0.5 ? 'V' : 'F';
-                }
-                SCORING_KEYS.D.V.forEach(idx => { if (idx <= 478) window.responses[idx] = 'V'; });
-                SCORING_KEYS.D.F.forEach(idx => { if (idx <= 478) window.responses[idx] = 'F'; });
-                SCORING_KEYS.Pt.V.forEach(idx => { if (idx <= 478) window.responses[idx] = 'V'; });
-                SCORING_KEYS.Pt.F.forEach(idx => { if (idx <= 478) window.responses[idx] = 'F'; });
-                SCORING_KEYS.Hs.V.forEach(idx => { if (idx <= 478) window.responses[idx] = 'V'; });
-
-            } else if (type === 'conduct') {
-                document.getElementById('patient-name').value = "Roberto Gómez Valdivia";
-                document.getElementById('patient-gender').value = "male";
-                document.getElementById('patient-age').value = "14";
-                document.getElementById('patient-id').value = "EXP-PP-2026-CO-05";
-
-                for (let i = 1; i <= 478; i++) {
-                    window.responses[i] = Math.random() > 0.55 ? 'F' : 'V';
-                }
-                SCORING_KEYS.Pd.V.forEach(idx => { if (idx <= 478) window.responses[idx] = 'V'; });
-                SCORING_KEYS.Pd.F.forEach(idx => { if (idx <= 478) window.responses[idx] = 'F'; });
-                SCORING_KEYS.Ma.V.forEach(idx => { if (idx <= 478) window.responses[idx] = 'V'; });
-                SCORING_KEYS.Ma.F.forEach(idx => { if (idx <= 478) window.responses[idx] = 'F'; });
-                SCORING_KEYS.F1.V.slice(0, 12).forEach(idx => { if (idx <= 478) window.responses[idx] = 'V'; });
-            }
-
-            for (let i = 1; i <= 478; i++) {
-                updateItemValue(i, window.responses[i]);
-            }
-
-            processAllCalculations();
-            triggerAutosave();
-            switchTab('reactivos');
-            showToast("Caso de simulación adolescente cargado.", "info");
-        }
-
-        window.resetAllData = function() {
+        function resetAllData() {
             window.responses = Array(479).fill('U');
             buildItemsGrid();
             processAllCalculations();
-            window.generateUniqueFolio();
-            showToast("Vaciador limpio y nuevo folio unificado generado.", "info");
+            generateUniqueFolio();
+            
+            document.getElementById('patient-name').value = '';
+            document.getElementById('patient-age').value = '15';
+            document.getElementById('evaluator-name').value = '';
+            document.getElementById('evaluation-reason').value = '';
+            
+            document.getElementById('ai-validity-output').innerHTML = '<p class="text-slate-400 italic font-sans text-xs">Utiliza el botón superior de análisis inteligente para procesar y redactar de manera automática la actitud del alumno frente a la evaluación.</p>';
+            document.getElementById('ai-clinical-output').innerHTML = '<p class="text-slate-400 italic font-sans text-xs">Esperando el diagnóstico de la dimensión clínica (ansiedad, psicopatología de la adolescencia)...</p>';
+            document.getElementById('ai-pedagogical-output').innerHTML = '<p class="text-slate-400 italic font-sans text-xs">Esperando el análisis psicopedagógico (desempeño académico, impacto en el aula, socialización)...</p>';
+            document.getElementById('ai-diagnosis-output').innerHTML = 'Esperando consolidación de conclusiones del caso...';
+            document.getElementById('ai-interventions-output').innerHTML = '<p class="text-slate-400 italic text-xs col-span-2 font-sans">Esperando asignación de adecuaciones por el motor de IA...</p>';
+
+            window.showToast("Vaciador limpio y nuevo folio unificado generado.", "info");
         }
 
-        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
-            for (let i = 0; i < retries; i++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (response.ok) return response;
-                    if (response.status === 429) {
-                        // Throttled, wait with exponential backoff
-                        await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
-                        continue;
-                    }
-                    return response; 
-                } catch (err) {
-                    if (i === retries - 1) throw err;
-                    await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
+        function fetchWithRetry(url, options, retries, delay) {
+            retries = retries !== undefined ? retries : 3;
+            delay = delay !== undefined ? delay : 1000;
+            return fetch(url, options).then((response) => {
+                if (response.ok) return response;
+                if (response.status === 429 && retries > 0) {
+                    return new Promise((resolve) => {
+                        setTimeout(resolve, delay);
+                    }).then(() => {
+                        return fetchWithRetry(url, options, retries - 1, delay * 2);
+                    });
                 }
-            }
+                return response;
+            }).catch((err) => {
+                if (retries > 0) {
+                    return new Promise((resolve) => {
+                        setTimeout(resolve, delay);
+                    }).then(() => {
+                        return fetchWithRetry(url, options, retries - 1, delay * 2);
+                    });
+                }
+                throw err;
+            });
         }
 
-        window.triggerGeminiAnalysis = async function() {
+        function triggerGeminiAnalysis() {
             const apiKey = document.getElementById('gemini-api-key').value.trim();
             if (!apiKey) {
-                showToast("Por favor, ingresa tu Clave de API de Gemini en la sección del Asistente de IA.", "error");
+                window.showToast("Por favor, ingresa tu Clave de API de Gemini en la sección del Asistente de IA.", "error");
                 switchTab('report');
                 document.getElementById('gemini-api-key').focus();
                 return;
@@ -1790,65 +1741,68 @@
             const reason = document.getElementById('evaluation-reason').value;
             const payloadScores = JSON.stringify(window.tScores);
 
-            const systemPrompt = `Actúa como un psicólogo clínico especialista en adolescencia y orientador psicopedagógico en México. 
-            Debes proveer una interpretación formal de doble valoración: una clínica (salud mental) y otra psicopedagógica (desempeño académico y social escolar).
-            Escribe con un vocabulario técnico mexicano de alta formalidad.
-            Estructura tu respuesta estrictamente bajo el siguiente formato JSON para inyección interactiva:
-            {
-               "validity": "Texto explicativo formal (párrafos HTML) analizando los indicadores de coherencia L, F1, F2 y K para adolescentes.",
-               "clinical": "Texto de valoración clínica (párrafos HTML) analizando la sintomatología mental según DSM-5 (ansiedad, depresión, esquizofrenia, desviación psicopática, etc.).",
-               "pedagogical": "Texto de valoración psicopedagógica (párrafos HTML) detallando cómo impacta este perfil en el aula de clases, estilo de aprendizaje y rendimiento escolar.",
-               "diagnosis": "Un párrafo formal que compile la hipótesis diagnóstica integrada clínico-pedagógica y los códigos de alerta del caso.",
-               "interventions": [
-                  {
-                     "title": "Nombre de la adecuación psicopedagógica / clínica",
-                     "desc": "Descripción formal adaptada al entorno escolar y terapia en México."
-                  }
-               ]
-            }`;
+            const systemPrompt = "Actúa como un psicólogo clínico especialista en adolescencia y orientador psicopedagógico en México. \
+            Debes de proveer una interpretación formal de doble valoración: una clínica (salud mental) y otra psicopedagógica (desempeño académico y social escolar).\
+            Escribe con un vocabulario técnico mexicano de alta formalidad.\
+            Estructura tu respuesta estrictamente bajo el siguiente formato JSON para inyección interactiva:\
+            {\
+               \"validity\": \"Texto explicativo formal (párrafos HTML) analizando los indicadores de coherencia L, F1, F2 y K para adolescentes.\",\
+               \"clinical\": \"Texto de valoración clínica (párrafos HTML) analizando la sintomatología mental según DSM-5 (ansiedad, depresión, desviación psicopática, etc.).\",\
+               \"pedagogical\": \"Texto de valoración psicopedagógica (párrafos HTML) detallando cómo impacta este perfil en el aula de clases, estilo de aprendizaje y rendimiento escolar.\",\
+               \"diagnosis\": \"Un párrafo formal que compile la hipótesis diagnóstica integrada clínico-pedagógica y los códigos de alerta del caso.\",\
+               \"interventions\": [\
+                  {\
+                     \"title\": \"Nombre de la adecuación psicopedagógica / clínica\",\
+                     \"desc\": \"Descripción formal adaptada al entorno escolar y terapia en México.\"\
+                  }\
+               ]\
+            }";
 
-            const userQuery = `Analiza los siguientes resultados del adolescente para el reporte del Departamento Psicopedagógico:
-            - Alumno: ${name}
-            - Edad: ${age} años (Rango MMPI-A)
-            - Baremo de Género: ${gender === 'male' ? 'Masculino' : 'Femenino'}
-            - Motivo de evaluación: ${reason}
-            - Puntuaciones T Directas (Sin K en MMPI-A): ${payloadScores}
-            
-            Enfoca de forma estricta las intervenciones en psicoterapia clínica y adecuaciones curriculares escolares. Entrega únicamente el objeto JSON sin envoltorios markdown.`;
+            const userQuery = "Analiza los siguientes resultados del adolescente para el reporte del Departamento Psicopedagógico:\
+            - Alumno: " + name + "\
+            - Edad: " + age + " años (Rango MMPI-A)\
+            - Baremo de Género: " + (gender === 'male' ? 'Masculino' : 'Femenino') + "\
+            - Motivo de evaluación: " + reason + "\
+            - Puntuaciones T Directas (Sin K en MMPI-A): " + payloadScores + "\
+            \
+            Enfoca de forma estricta las intervenciones en psicoterapia clínica y adecuaciones curriculares escolares. Entrega únicamente el objeto JSON sin envoltorios markdown ni código ```.";
 
-            try {
-                // Grounded text call with gemini-3-flash-preview following capability guidelines
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + apiKey;
 
-                const payload = {
-                    contents: [{ parts: [{ text: userQuery }] }],
-                    systemInstruction: { parts: [{ text: systemPrompt }] },
-                    generationConfig: {
-                        responseMimeType: "application/json"
-                    }
-                };
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            };
 
-                const response = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-                const contentText = result.candidates?.[0]?.content?.parts?.[0]?.text;
-                
+            fetchWithRetry(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then((res) => {
+                return res.json();
+            }).then((result) => {
+                const contentText = result.candidates[0].content.parts[0].text;
                 if (contentText) {
-                    const parsedReport = JSON.parse(contentText);
+                    let cleanedText = contentText.trim();
+                    if (cleanedText.indexOf("```") === 0) {
+                        cleanedText = cleanedText.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
+                    }
+
+                    const parsedReport = JSON.parse(cleanedText);
                     
                     document.getElementById('ai-validity-output').innerHTML = parsedReport.validity;
                     document.getElementById('ai-clinical-output').innerHTML = parsedReport.clinical;
                     document.getElementById('ai-pedagogical-output').innerHTML = parsedReport.pedagogical;
                     document.getElementById('ai-diagnosis-output').innerHTML = parsedReport.diagnosis;
 
+                    // Inyección de intervenciones recomendadas
                     const intervContainer = document.getElementById('ai-interventions-output');
                     if (intervContainer) {
                         intervContainer.innerHTML = '';
-                        parsedReport.interventions.forEach(rec => {
+                        parsedReport.interventions.forEach((rec) => {
                             const recNode = document.createElement('div');
                             recNode.className = "p-3.5 bg-slate-50 rounded-lg border border-slate-200/60 text-sm";
                             recNode.innerHTML = `
@@ -1858,24 +1812,24 @@
                             intervContainer.appendChild(recNode);
                         });
                     }
-                    showToast("Informe de doble valoración estructurado con éxito.", "success");
+                    window.showToast("Informe de doble valoración estructurado con éxito.", "success");
                     triggerAutosave();
                 }
-            } catch (err) {
+            }).catch((err) => {
                 console.error("Fallo al contactar con la IA de Gemini:", err);
-                showToast("El motor de IA experimentó dificultades. Verifica tu API Key.", "error");
-            } finally {
+                window.showToast("El motor de IA experimentó dificultades. Verifica tu API Key o conexión.", "error");
+            }).finally(() => {
                 runBtn.disabled = false;
                 spinner.classList.add('hidden');
                 loader.classList.add('hidden');
                 printContainer.classList.remove('opacity-40');
-            }
+            });
         }
 
-        window.triggerGeminiQuery = async function() {
+        function triggerGeminiQuery() {
             const apiKey = document.getElementById('gemini-api-key').value.trim();
             if (!apiKey) {
-                showToast("Por favor, ingresa tu Clave de API de Gemini en la sección del Asistente de IA.", "error");
+                window.showToast("Por favor, ingresa tu Clave de API de Gemini en la sección del Asistente de IA.", "error");
                 switchTab('report');
                 document.getElementById('gemini-api-key').focus();
                 return;
@@ -1892,31 +1846,29 @@
             queryField.disabled = true;
             queryField.value = "Consultando supervisor de IA...";
 
-            const systemPrompt = `Eres el supervisor clínico y pedagógico del MMPI-A en México. Responde a la consulta de forma formal, científica y basada en los puntajes T del alumno.`;
-            const userQuery = `Caso Alumno (${name}):
-            Puntajes T Obtenidos: ${payloadScores}
-            Consulta realizada: "${customQuery}"`;
+            const systemPrompt = "Eres el supervisor clínico y pedagógico del MMPI-A en México. Responde a la consulta de forma formal, científica y basada en los puntajes T del alumno.";
+            const userQuery = "Caso Alumno (" + name + "):\n\
+            Puntajes T Obtenidos: " + payloadScores + "\n\
+            Consulta realizada: \"" + customQuery + "\"";
 
-            try {
-                // Structured model selection aligning to gemini-3-flash-preview guidelines
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + apiKey;
 
-                const payload = {
-                    contents: [{ parts: [{ text: userQuery }] }],
-                    systemInstruction: { parts: [{ text: systemPrompt }] }
-                };
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
 
-                const response = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-                const responseText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            fetchWithRetry(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then((res) => {
+                return res.json();
+            }).then((result) => {
+                const responseText = result.candidates[0].content.parts[0].text;
 
                 if (responseText) {
-                    showToast("Retroalimentación clínica completada.", "success");
+                    window.showToast("Retroalimentación clínica completada.", "success");
                     const infoModal = document.createElement('div');
                     infoModal.className = "fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 no-print";
                     infoModal.innerHTML = `
@@ -1934,15 +1886,87 @@
                         </div>
                     `;
                     document.body.appendChild(infoModal);
-                    document.getElementById('close-advisor-modal').addEventListener('click', () => infoModal.remove());
+                    document.getElementById('close-advisor-modal').addEventListener('click', () => { infoModal.remove(); });
                 }
-            } catch (err) {
+            }).catch((err) => {
                 console.error("Fallo al conectar con el supervisor:", err);
-                showToast("No se pudo obtener la asesoría de la IA en este momento.", "error");
-            } finally {
+                window.showToast("No se pudo obtener la asesoría de la IA en este momento.", "error");
+            }).finally(() => {
                 queryField.disabled = false;
                 queryField.value = "";
+            });
+        }
+
+        function toggleApiKeyVisibility() {
+            const keyInput = document.getElementById('gemini-api-key');
+            const eyeIcon = document.getElementById('eye-icon');
+            if (keyInput.type === 'password') {
+                keyInput.type = 'text';
+                eyeIcon.className = 'fa-solid fa-eye-slash text-xs';
+            } else {
+                keyInput.type = 'password';
+                eyeIcon.className = 'fa-solid fa-eye text-xs';
             }
+        }
+
+        // Exposición crítica de manejadores globales para que los elementos HTML puedan interactuar
+        window.switchTab = switchTab;
+        window.buildItemsGrid = buildItemsGrid;
+        window.toggleItemState = toggleItemState;
+        window.updateItemValue = updateItemValue;
+        window.updateItemStyle = updateItemStyle;
+        window.processAllCalculations = processAllCalculations;
+        window.loadBulkAnswers = loadBulkAnswers;
+        window.fillAllResponses = fillAllResponses;
+        window.showToast = showToast;
+        window.triggerConfirmModal = triggerConfirmModal;
+        window.triggerResetConfirmation = triggerResetConfirmation;
+        window.generateUniqueFolio = generateUniqueFolio;
+        window.saveCurrentReportToDB = saveCurrentReportToDB;
+        window.restoreSavedReport = restoreSavedReport;
+        window.confirmReportDelete = confirmReportDelete;
+        window.downloadBackupJSON = downloadBackupJSON;
+        window.downloadBackupJSONForSingle = downloadBackupJSONForSingle;
+        window.uploadBackupJSON = uploadBackupJSON;
+        window.triggerGeminiAnalysis = triggerGeminiAnalysis;
+        window.triggerGeminiQuery = triggerGeminiQuery;
+        window.toggleApiKeyVisibility = toggleApiKeyVisibility;
+        window.filterArchiveList = filterArchiveList;
+        window.triggerAutosave = triggerAutosave;
+
+        function startApplicationWorkflow() {
+            buildItemsGrid();
+            processAllCalculations();
+            
+            const patientIdField = document.getElementById('patient-id');
+            if (patientIdField && !patientIdField.value) {
+                generateUniqueFolio();
+            }
+            
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('report-date').innerText = "Fecha de Emisión: " + new Date().toLocaleDateString('es-MX', options);
+
+            document.addEventListener('keydown', handleKeyboardInput);
+
+            // Recuperar API Key guardada de Gemini
+            const savedKey = localStorage.getItem('mmpi_a_gemini_key') || '';
+            const keyField = document.getElementById('gemini-api-key');
+            if (keyField) {
+                keyField.value = savedKey;
+            }
+
+            document.getElementById('gemini-api-key').addEventListener('input', (e) => {
+                localStorage.setItem('mmpi_a_gemini_key', e.target.value.trim());
+            });
+            
+            initFirebase();
+        }
+
+        // Asegurar la ejecución robusta en el ciclo del navegador
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            startApplicationWorkflow();
+        } else {
+            document.addEventListener('DOMContentLoaded', startApplicationWorkflow);
         }
     </script>
 </body>
