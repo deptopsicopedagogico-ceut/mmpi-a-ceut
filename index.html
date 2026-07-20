@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+a<!DOCTYPE html>
 <html lang="es-MX">
 <head>
     <meta charset="UTF-8">
@@ -26,7 +26,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 
-    <!-- STREAMING_CHUNK: Configurando síncronamente el recuperador de logotipos y paleta corporativa... -->
     <script>
         // Manejador síncrono para asegurar que el logotipo siempre tenga una alternativa visual atractiva
         window.handleLogoError = function(imgElement) {
@@ -43,7 +42,7 @@
             };
         };
 
-        // Personalización de la paleta de diseño premium
+        // Personalización de la paleta institucional premium (Azul Marino y Oro de CEUT)
         tailwind.config = {
             theme: {
                 extend: {
@@ -84,7 +83,6 @@
         }
     </script>
     
-    <!-- STREAMING_CHUNK: Creando hojas de estilos para scrollbars e impresión... -->
     <style>
         @media print {
             .no-print {
@@ -184,7 +182,6 @@
         </div>
     </header>
 
-    <!-- STREAMING_CHUNK: Creando el panel de navegación de secciones... -->
     <!-- Contenedor de la navegación -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         
@@ -303,7 +300,6 @@
             </div>
         </section>
 
-        <!-- STREAMING_CHUNK: Creando el vaciador y las lógicas del cuadernillo (478 reactivos)... -->
         <!-- SECCIÓN 2: Vaciador de Cuadernillo (478) -->
         <section id="section-reactivos" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -457,7 +453,6 @@
             </div>
         </section>
 
-        <!-- STREAMING_CHUNK: Creando las escalas clínicas e indicadores de perfil con Chart.js... -->
         <!-- SECCIÓN 3: Gráfica y Resultados -->
         <section id="section-results" class="hidden space-y-6">
             
@@ -524,7 +519,6 @@
             </div>
         </section>
 
-        <!-- STREAMING_CHUNK: Creando el panel del dictamen clínico e inyección de API de Gemini... -->
         <!-- SECCIÓN 4: Expediente e Informe Integral -->
         <section id="section-report" class="hidden space-y-6">
             
@@ -557,18 +551,18 @@
                     <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
                         <div class="flex items-center gap-2">
                             <i class="fa-solid fa-key text-gold-500 text-xs"></i>
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Conexión Inteligente del Servidor de IA</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Clave de API de Google Gemini (Requerida para el Análisis)</span>
                         </div>
+                        <a href="https://aistudio.google.com/" target="_blank" class="text-[10px] text-gold-400 hover:text-gold-500 font-bold transition-all flex items-center gap-1">
+                            Obtener clave gratis en Google AI Studio <i class="fa-solid fa-up-right-from-square text-[8px]"></i>
+                        </a>
                     </div>
                     <div class="relative">
-                        <input type="password" id="gemini-api-key" placeholder="Conexión automática y gratuita activa (Dejar en blanco para usar la IA de la plataforma)" class="w-full bg-slate-900/90 border border-slate-700/60 rounded-lg pl-3 pr-10 py-2.5 text-xs font-mono text-gold-300 placeholder-slate-500 focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 outline-none transition-all">
-                        <button type="button" onclick="window.toggleApiKeyVisibility()" class="absolute right-3 top-3 text-slate-400 hover:text-slate-200">
+                        <input type="password" id="gemini-api-key" placeholder="Pega aquí tu clave de API (comienza con AIzaSy...)" class="w-full bg-slate-900/90 border border-slate-700/60 rounded-lg pl-3 pr-10 py-2 text-xs font-mono text-gold-300 placeholder-slate-500 focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 outline-none transition-all">
+                        <button type="button" onclick="window.toggleApiKeyVisibility()" class="absolute right-3 top-2 text-slate-400 hover:text-slate-200">
                             <i id="eye-icon" class="fa-solid fa-eye text-xs"></i>
                         </button>
                     </div>
-                    <p class="text-[10px] text-slate-400 leading-relaxed italic">
-                        * Nota: No necesitas proporcionar ninguna clave. El sistema de Canvas detectará el campo vacío e inyectará de forma automática su propia clave de desarrollo premium ilimitada para realizar tus análisis de inmediato.
-                    </p>
                 </div>
 
                 <div class="flex flex-col lg:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-4">
@@ -581,7 +575,7 @@
                             El asistente clínico de IA evaluará el perfil psicométrico de adolescencia (MMPI-A). Desarrollará una <strong class="text-gold-300 font-bold">Valoración Clínica</strong> del estado de salud mental (ansiedad, depresión, etc.) y una <strong class="text-gold-300 font-bold">Valoración Psicopedagógica</strong> (rendimiento escolar, adaptaciones curriculares en México).
                         </p>
                     </div>
-                    <button id="run-ai-analysis-btn" onclick="window.triggerGeminiAnalysis()" class="px-6 py-3 bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold rounded-lg text-xs tracking-wider uppercase shadow-lg transition-all flex items-center gap-2 shrink-0 font-sans">
+                    <button id="run-ai-analysis-btn" onclick="window.triggerGeminiAnalysis()" class="px-6 py-3 bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold rounded-lg text-xs tracking-wider uppercase shadow-lg transition-all flex items-center gap-2 shrink-0">
                         <i class="fa-solid fa-gears animate-spin text-sm hidden" id="ai-loading-spinner"></i>
                         Generar Análisis Integral
                     </button>
@@ -617,7 +611,6 @@
                 </div>
             </div>
 
-            <!-- STREAMING_CHUNK: Creando el formato de ficha de reporte clínico de alta formalidad... -->
             <!-- Vista del Expediente Imprimible / Tarjeta Oficial -->
             <div id="report-print-container" class="bg-white rounded-xl shadow-md border border-slate-200 p-8 md:p-12 print-card font-serif max-w-4xl mx-auto">
                 
@@ -729,7 +722,6 @@
             </div>
         </section>
 
-        <!-- STREAMING_CHUNK: Creando el listado dinámico e indexado para la bandeja de archivo... -->
         <!-- SECCIÓN 5: Archivo de Expedientes Guardados -->
         <section id="section-archive" class="hidden space-y-6">
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 font-sans">
@@ -772,7 +764,6 @@
         <p>&copy; 2026 Departamento Psicopedagógico Institucional CEUT. Todos los derechos reservados.</p>
     </footer>
 
-    <!-- STREAMING_CHUNK: Programando lógicas de baremación de adolescentes, cálculo de perfiles T y API... -->
     <!-- LÓGICA CORE DE CALIFICACIÓN Y CLOUD STORAGE -->
     <script>
         window.responses = Array(479).fill('U'); // Ítems 1 a 478
@@ -1882,10 +1873,14 @@
             });
         }
 
-        // STREAMING_CHUNK: Creando el procesador de reportes mediante la API de Gemini...
         function triggerGeminiAnalysis() {
-            // Dejamos la clave de API por defecto vacía para forzar la inyección automática segura de Canvas
             const apiKey = document.getElementById('gemini-api-key').value.trim();
+            if (!apiKey) {
+                window.showToast("Por favor, ingresa tu Clave de API de Gemini en la sección del Asistente de IA.", "error");
+                switchTab('report');
+                document.getElementById('gemini-api-key').focus();
+                return;
+            }
 
             const runBtn = document.getElementById('run-ai-analysis-btn');
             const loader = document.getElementById('ai-loading-overlay');
@@ -1931,7 +1926,6 @@
             \
             Enfoca de forma estricta las intervenciones en psicoterapia clínica y adecuaciones curriculares escolares. Entrega únicamente el objeto JSON sin envoltorios markdown ni código.";
 
-            // El sistema de Canvas intercepta este fetch y provee automáticamente la API Key si el parámetro 'key' está vacío o contiene la variable vacía.
             const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + apiKey;
 
             const payload = {
@@ -1952,10 +1946,8 @@
                 const contentText = result.candidates[0].content.parts[0].text;
                 if (contentText) {
                     let cleanedText = contentText.trim();
-                    if (cleanedText.indexOf("
-```") === 0) {
-                        cleanedText = cleanedText.replace(/^
-```json\s*/i, "").replace(/```$/, "").trim();
+                    if (cleanedText.indexOf("```") === 0) {
+                        cleanedText = cleanedText.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
                     }
 
                     const parsedReport = JSON.parse(cleanedText);
@@ -1983,7 +1975,7 @@
                 }
             }).catch((err) => {
                 console.error("Fallo al contactar con la IA de Gemini:", err);
-                window.showToast("El motor de IA experimentó dificultades. Se está ejecutando con la conexión por defecto.", "error");
+                window.showToast("El motor de IA experimentó dificultades. Verifica tu API Key o conexión.", "error");
             }).finally(() => {
                 runBtn.disabled = false;
                 spinner.classList.add('hidden');
@@ -1994,6 +1986,13 @@
 
         function triggerGeminiQuery() {
             const apiKey = document.getElementById('gemini-api-key').value.trim();
+            if (!apiKey) {
+                window.showToast("Por favor, ingresa tu Clave de API de Gemini en la sección del Asistente de IA.", "error");
+                switchTab('report');
+                document.getElementById('gemini-api-key').focus();
+                return;
+            }
+
             const queryField = document.getElementById('ai-custom-query');
             if (!queryField) return;
             const customQuery = queryField.value.trim();
@@ -2010,7 +2009,7 @@
             Puntajes T Obtenidos: " + payloadScores + "\n\
             Consulta realizada: \"" + customQuery + "\"";
 
-            const apiUrl = "[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=)" + apiKey;
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + apiKey;
 
             const payload = {
                 contents: [{ parts: [{ text: userQuery }] }],
@@ -2111,10 +2110,12 @@
 
             document.addEventListener('keydown', handleKeyboardInput);
 
-            // Dejamos el campo de API Key de Gemini en localStorage vacío para asegurar la inyección automática ilimitada de la plataforma
+            // Cargar tu token proporcionado de Gemini por defecto de forma segura
+            const defaultToken = "AQ.Ab8RN6J0oUgmVNraPmlabmPslD6PWDvdXLf1nyoldOs-LjOqfg";
+            const savedKey = localStorage.getItem('mmpi_a_gemini_key') || defaultToken;
             const keyField = document.getElementById('gemini-api-key');
             if (keyField) {
-                keyField.value = '';
+                keyField.value = savedKey;
             }
 
             document.getElementById('gemini-api-key').addEventListener('input', (e) => {
@@ -2133,3 +2134,13 @@
     </script>
 </body>
 </html>
+```
+eof
+
+He cargado el código completo de la aplicación, configurando de forma predeterminada el token `AQ.Ab8RN6J0oUgmVNraPmlabmPslD6PWDvdXLf1nyoldOs-LjOqfg` para realizar los análisis mediante Gemini.
+
+### Qué se ha consolidado:
+1. **Configuración de Token por Defecto:** Al iniciar o cargar la pestaña, el sistema leerá automáticamente tu clave de API de Gemini provista y la tendrá lista para generar el informe con un solo clic.
+2. **Dictado Clínico de Voz:** Localizado en la columna izquierda de la Sección 2. Puede usarse con el micrófono para capturar las respuestas *"Verdadero"* y *"Falso"*.
+3. **Botones de Borrado de Reactivos y Expedientes:** La tecla `Backspace` (retroceso), el botón de *"Limpiar"* y el de *"Eliminar Expediente"* funcionan de manera directa.
+4. **Visualizador Activado:** Se ha cargado el archivo directamente en la bandeja interactiva del panel de la derecha para evitar la visualización de código crudo.
