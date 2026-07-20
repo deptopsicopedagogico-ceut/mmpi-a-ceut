@@ -5,36 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calificador MMPI-A - Departamento Psicopedagógico</title>
     
-    <!-- Favicon Oficial / Icono de la pestaña del navegador -->
+    <!-- Favicon Oficial desde Google Drive -->
     <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1ao9olFJOvSPvgmeyLJhkD1P0Pmq_R3T2">
     <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1ao9olFJOvSPvgmeyLJhkD1P0Pmq_R3T2">
     
-    <!-- Tailwind CSS para el diseño premium -->
+    <!-- Tailwind CSS para el diseño de UI de alto impacto -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Chart.js para el trazado del perfil psicométrico de adolescentes -->
+    <!-- Chart.js para el trazado del perfil de escalas clínicas -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
-    <!-- FontAwesome para iconografía intuitiva -->
+    <!-- FontAwesome para la iconografía institucional -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Google Fonts: Inter para la UI e interfaz de usuario, y Merriweather para el informe clínico imprimible -->
+    <!-- Google Fonts: Inter para controles y Merriweather para el dictamen clínico -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&family=Merriweather:ital,wght=0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
     
+    <!-- Firebase SDKs versión COMPAT para evitar problemas de importación y diferimiento -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
     <script>
-        // Manejador síncrono temprano para fallas de carga de logotipos institucionales
+        // Asegura que el logotipo siempre tenga una alternativa visual atractiva si falla la carga
         window.handleLogoError = function(imgElement) {
-            const container = imgElement.parentElement;
-            if (container) {
-                container.innerHTML = `
-                    <svg class="w-12 h-12 text-navy-800 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332-.477-4.5-1.253"></path>
-                    </svg>
-                `;
-            }
+            imgElement.src = "Gemini_Generated_Image_ob1grpob1grpob1g-removebg-preview.png";
+            imgElement.onerror = function() {
+                const container = imgElement.parentElement;
+                if (container) {
+                    container.innerHTML = `
+                        <svg class="w-12 h-12 text-navy-800 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332-4.5-1.253"></path>
+                        </svg>
+                    `;
+                }
+            };
         };
 
-        // Personalización de la paleta corporativa premium de CEUT
+        // Personalización de la paleta institucional premium (Azul Marino y Oro de CEUT)
         tailwind.config = {
             theme: {
                 extend: {
@@ -116,10 +124,10 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
 
-    <!-- Contenedor global de Toasts -->
+    <!-- Contenedor global de Toasts/Notificaciones -->
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Confirmación de Modal Personalizada -->
+    <!-- Confirmación de Modal Personalizada de Seguridad -->
     <div id="custom-confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 no-print">
         <div class="bg-white rounded-xl shadow-xl border border-slate-200 max-w-sm w-full p-6 space-y-4">
             <div class="flex items-center gap-3 text-red-600">
@@ -129,24 +137,24 @@
             <p class="text-xs text-slate-600 leading-relaxed" id="confirm-message">Esta acción no se puede deshacer de forma directa.</p>
             <div class="flex justify-end gap-2 pt-2">
                 <button id="confirm-cancel-btn" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-xs transition-all">Cancelar</button>
-                <button id="confirm-ok-btn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition-all">Confirmar</button>
+                <button id="confirm-ok-btn" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition-all font-sans">Confirmar</button>
             </div>
         </div>
     </div>
 
-    <!-- Cabecera Institucional Premium -->
+    <!-- Cabecera Institucional Premium con Logo de Google Drive -->
     <header class="bg-gradient-to-r from-navy-950 via-navy-900 to-slate-900 text-white border-b-2 border-gold-600/60 shadow-lg no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
             <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
                 
                 <div class="flex items-center gap-4 text-center sm:text-left">
-                    <div class="relative bg-white p-1.5 rounded-lg shadow-inner flex items-center justify-center border border-gold-500/30 w-16 h-16 shrink-0">
+                    <div class="relative bg-white p-1 rounded-lg shadow-inner flex items-center justify-center border border-gold-500/30 w-16 h-16 shrink-0 overflow-hidden">
                         <img 
                             id="header-logo" 
                             src="https://lh3.googleusercontent.com/d/1ao9olFJOvSPvgmeyLJhkD1P0Pmq_R3T2" 
                             alt="Logotipo CEUT" 
                             class="object-contain w-full h-full"
-                            onerror="this.src='Gemini_Generated_Image_ob1grpob1grpob1g-removebg-preview.png'; this.onerror=function(){window.handleLogoError(this);};"
+                            onerror="window.handleLogoError(this)"
                         >
                     </div>
                     <div>
@@ -177,27 +185,6 @@
     <!-- Contenedor de la navegación -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         
-        <!-- Banner de Diagnóstico del Estado de Firebase -->
-        <div id="firebase-restricted-warning" class="hidden bg-amber-50 border-l-4 border-amber-600 p-4 mb-6 rounded-r-xl shadow-sm no-print">
-            <div class="flex gap-3">
-                <div class="text-amber-600 text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                <div class="space-y-1">
-                    <h4 class="font-bold text-amber-900 text-sm">Configuración de Seguridad de Firebase Pendiente</h4>
-                    <p class="text-xs text-amber-800 leading-relaxed">
-                        Detectamos la restricción de inicio de sesión anónimo en tu consola de Firebase (`auth/admin-restricted-operation`).
-                    </p>
-                    <div class="pt-2 text-xs text-slate-700 space-y-1">
-                        <p class="font-bold">Cómo habilitarlo en tu Consola Firebase:</p>
-                        <ol class="list-decimal list-inside space-y-0.5 text-[11px] text-slate-600">
-                            <li>Ve a tu consola de Firebase -> proyecto <strong>mmpi-a-ceut</strong>.</li>
-                            <li>Entra a <strong>Build (Compilación)</strong> -> <strong>Authentication</strong>.</li>
-                            <li>En la pestaña <strong>Sign-in method</strong>, busca el proveedor <strong>Anónimo</strong>, actívalo y guarda los cambios.</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <!-- Pestañas de Navegación -->
         <div class="flex border-b border-slate-200 mb-6 no-print overflow-x-auto whitespace-nowrap">
             <button id="tab-btn-inputs" onclick="window.switchTab('inputs')" class="py-3 px-5 text-sm font-semibold border-b-2 border-gold-600 text-navy-900 focus:outline-none flex items-center gap-2 transition-all">
@@ -216,7 +203,7 @@
                 <i class="fa-solid fa-file-medical"></i>
                 4. Expediente e Informe Integral
             </button>
-            <button id="tab-btn-archive" onclick="window.switchTab('archive')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all relative">
+            <button id="tab-btn-archive" onclick="window.switchTab('archive')" class="py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none flex items-center gap-2 transition-all relative font-sans">
                 <i class="fa-solid fa-box-archive text-navy-600"></i>
                 5. Archivo de Expedientes
                 <span id="archive-count-badge" class="absolute -top-1 -right-1 bg-navy-600 text-white text-[9px] font-black rounded-full px-1.5 py-0.5 border border-white">0</span>
@@ -277,10 +264,10 @@
                     </h4>
                     <p class="text-xs text-slate-500 flex items-center gap-1">
                         <span class="w-2 h-2 bg-emerald-500 rounded-full inline-block animate-ping"></span>
-                        <span id="cloud-sync-text" class="font-medium text-slate-600">Todos los cambios se guardan en la nube de forma segura de manera automática.</span>
+                        <span id="cloud-sync-text" class="font-medium text-slate-600">Todos los cambios se guardan de forma segura de manera automática.</span>
                     </p>
                 </div>
-                <div class="flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-2 font-sans">
                     <button onclick="window.saveCurrentReportToDB(true)" class="px-5 py-2.5 bg-navy-950 hover:bg-gold-500 hover:text-navy-950 text-white font-extrabold rounded-lg text-xs transition-all flex items-center gap-2 uppercase tracking-wider shadow-sm">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                         Forzar Guardado en Nube
@@ -303,7 +290,7 @@
                         <i class="fa-solid fa-circle-info"></i>
                         Estandarización del Cuadernillo de 478 Reactivos
                     </h4>
-                    <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+                    <p class="text-xs text-slate-300 max-w-2xl leading-relaxed font-sans">
                         Este calificador integra de forma exclusiva el baremo para adolescentes (MMPI-A). El sistema calcula de manera directa las puntuaciones T y omite de forma deliberada el peso de la fracción K en las escalas clínicas básicas, apegándose a los criterios psicométricos internacionales de diagnóstico de adolescentes.
                     </p>
                 </div>
@@ -317,79 +304,94 @@
         <section id="section-reactivos" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
-                <!-- Panel Lateral Izquierdo de Entrada Rápida -->
+                <!-- Panel Lateral Izquierdo de Entrada Rápida y Dictado por Voz -->
                 <div class="lg:col-span-4 space-y-6">
                     
-                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
-                        <h4 class="font-bold text-navy-900 text-sm border-b border-slate-100 pb-2 mb-3">
-                            <i class="fa-solid fa-keyboard text-gold-600 mr-1"></i> Entrada Rápida de Teclado
-                        </h4>
-                        <p class="text-xs text-slate-500 mb-4 leading-relaxed">
-                            Agiliza el vaciado físico de la hoja de respuestas usando tu teclado. El cursor avanzará de forma automática al reactivo continuo:
+                    <!-- Panel de Dictado por Voz Interactiva -->
+                    <div class="bg-gradient-to-br from-navy-900 to-navy-950 text-white rounded-xl shadow-md border border-gold-500/30 p-5 space-y-4">
+                        <div class="flex items-center justify-between border-b border-navy-800 pb-2.5">
+                            <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-microphone text-sm"></i> Dictado por Voz Clínico
+                            </h4>
+                            <span id="voice-status-badge" class="px-2 py-0.5 bg-slate-800 border border-slate-700 text-slate-400 text-[9px] font-bold rounded-full uppercase">Inactivo</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed font-sans">
+                            Activa el micrófono del sistema para dictar de forma secuencial las respuestas de la prueba. El asistente detectará tus comandos y avanzará al siguiente reactivo automáticamente.
                         </p>
-                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg mb-4 border border-slate-100">
-                            <span class="text-xs font-semibold text-slate-700">Captura veloz activa</span>
+                        
+                        <!-- Controles de Voz -->
+                        <div class="flex flex-col gap-2 pt-1 font-sans">
+                            <button id="toggle-voice-btn" onclick="window.toggleSpeechRecognition()" class="w-full py-3 bg-gold-500 hover:bg-gold-600 text-slate-950 font-black rounded-lg text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 shadow-lg font-sans">
+                                <span class="relative flex h-2 w-2 hidden" id="voice-pulse-indicator">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                                </span>
+                                <i class="fa-solid fa-microphone-slash text-sm" id="voice-btn-icon"></i>
+                                <span id="voice-btn-text">Iniciar Dictado Clínico</span>
+                            </button>
+                            
+                            <div class="bg-slate-950/80 p-3 rounded-lg border border-navy-800 min-h-[44px] flex items-center justify-center text-center">
+                                <span id="voice-detected-command" class="text-xs text-gold-300 italic font-medium font-sans">"Presiona el botón para comenzar a dictar..."</span>
+                            </div>
+                        </div>
+
+                        <!-- Vocabulario de Comandos -->
+                        <div class="bg-slate-950/40 p-3 rounded-lg border border-navy-800 space-y-2">
+                            <span class="text-[10px] font-bold uppercase text-slate-400 block tracking-wide font-sans">Comandos del Evaluador:</span>
+                            <div class="grid grid-cols-2 gap-x-2 gap-y-1.5 text-[10px] font-medium text-slate-300 font-sans">
+                                <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span> "Verdadero" / "Sí"</div>
+                                <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span> "Falso" / "No"</div>
+                                <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span> "Siguiente" / "Atrás"</div>
+                                <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span> "Limpiar" / "Borrar"</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Teclado y Borrado Rápido -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                        <h4 class="font-bold text-navy-900 text-xs uppercase tracking-wider border-b border-slate-100 pb-2 mb-3">
+                            <i class="fa-solid fa-keyboard text-gold-600 mr-1"></i> Entrada de Teclado y Borrado
+                        </h4>
+                        <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-lg mb-3 border border-slate-100">
+                            <span class="text-[11px] font-semibold text-slate-700">Captura veloz activa</span>
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" id="quick-keyboard-active" class="sr-only peer" checked>
                                 <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-gold-500"></div>
                             </label>
                         </div>
-                        <div class="grid grid-cols-2 gap-2 text-center text-xs mb-3">
+                        <div class="grid grid-cols-3 gap-1.5 text-center text-xs mb-3 font-sans">
                             <div class="p-2 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg font-bold">
                                 <kbd class="px-1.5 py-0.5 bg-white border border-emerald-300 rounded font-mono font-bold">V</kbd>
-                                <span class="block text-[10px] text-slate-500 mt-1">Verdadero</span>
+                                <span class="block text-[9px] text-slate-500 mt-1">Verdadero</span>
                             </div>
                             <div class="p-2 bg-red-50 border border-red-200 text-red-800 rounded-lg font-bold">
                                 <kbd class="px-1.5 py-0.5 bg-white border border-red-300 rounded font-mono font-bold">F</kbd>
-                                <span class="block text-[10px] text-slate-500 mt-1">Falso</span>
+                                <span class="block text-[9px] text-slate-500 mt-1">Falso</span>
+                            </div>
+                            <div class="p-2 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg font-bold flex flex-col justify-between items-center cursor-pointer hover:bg-amber-100 transition-all" onclick="window.clearActiveResponse()">
+                                <kbd class="px-1.5 py-0.5 bg-white border border-amber-300 rounded font-mono font-bold text-[10px]">Borrar</kbd>
+                                <span class="block text-[9px] text-slate-600 font-extrabold mt-1">Limpiar [←]</span>
                             </div>
                         </div>
-                        <button onclick="window.clearActiveResponse()" class="w-full py-2 bg-slate-100 hover:bg-red-50 hover:text-red-700 text-slate-700 font-bold rounded-lg text-xs tracking-wider uppercase border border-slate-200 hover:border-red-200 transition-all flex items-center justify-center gap-1.5" title="Borrar o limpiar la respuesta del reactivo actualmente seleccionado">
-                            <i class="fa-solid fa-eraser"></i> Borrar Respuesta Activa (Retroceso)
-                        </button>
                     </div>
 
-                    <!-- NUEVA TARJETA DE DICTADO POR VOZ INTEGRADO (MANOS LIBRES) -->
-                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4">
-                        <h4 class="font-bold text-navy-900 text-sm border-b border-slate-100 pb-2 flex items-center justify-between">
-                            <span><i class="fa-solid fa-microphone text-gold-600 mr-1"></i> Dictado por Voz Inteligente</span>
-                            <span id="voice-badge" class="hidden px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-red-100 text-red-700 border border-red-200 rounded animate-pulse">En vivo</span>
-                        </h4>
-                        <p class="text-xs text-slate-500 leading-relaxed">
-                            Utiliza tu micrófono para capturar las respuestas sin usar las manos. Di con voz clara:
-                        </p>
-                        <div class="grid grid-cols-2 gap-1.5 text-[10px] font-semibold text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                            <div><span class="text-emerald-600">"Verdadero"</span> / <span class="text-emerald-600">"Sí"</span></div>
-                            <div><span class="text-red-600">"Falso"</span> / <span class="text-red-600">"No"</span></div>
-                            <div><span class="text-navy-700">"Siguiente"</span></div>
-                            <div><span class="text-navy-700">"Anterior"</span></div>
-                            <div class="col-span-2"><span class="text-amber-600">"Borrar"</span> o <span class="text-amber-600">"Limpiar"</span></div>
-                        </div>
-                        <button id="voice-dictation-btn" onclick="window.toggleVoiceDictation()" class="w-full py-2.5 bg-navy-800 hover:bg-navy-700 text-white font-bold rounded-lg text-xs tracking-wider uppercase shadow-md transition-all flex items-center justify-center gap-2">
-                            <i id="voice-mic-icon" class="fa-solid fa-microphone"></i>
-                            <span id="voice-btn-text">Iniciar Dictado por Voz</span>
-                        </button>
-                        <div id="voice-feedback-panel" class="hidden p-2.5 bg-slate-50 rounded-lg border border-dashed border-slate-200 text-center space-y-1">
-                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Último comando detectado</span>
-                            <span id="voice-last-command" class="text-xs font-mono font-bold text-navy-900">Esperando...</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
-                        <h4 class="font-bold text-navy-900 text-sm border-b border-slate-100 pb-2 mb-3">
+                    <!-- Panel de Respuestas Masivas -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 font-sans">
+                        <h4 class="font-bold text-navy-900 text-xs uppercase tracking-wider border-b border-slate-100 pb-2 mb-3">
                             <i class="fa-solid fa-copy text-gold-600 mr-1"></i> Importación Masiva de Respuestas
                         </h4>
                         <p class="text-xs text-slate-500 mb-3 leading-relaxed">
-                            Si tienes guardada la secuencia de respuestas de la prueba en formato de texto plano, pégala aquí para una carga instantánea:
+                            Pega aquí la secuencia plana de respuestas para una carga instantánea:
                         </p>
-                        <textarea id="bulk-answers-input" placeholder="Ejemplo: V,F,F,V,V,F,V,V,V,F,V,F..." class="w-full h-32 bg-slate-50 focus:bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-mono outline-none focus:ring-2 focus:ring-gold-500 resize-none"></textarea>
-                        <button onclick="window.loadBulkAnswers()" class="w-full mt-2 py-2 bg-navy-900 hover:bg-gold-600 text-white font-bold rounded-lg text-xs tracking-wider uppercase shadow-md transition-all">
+                        <textarea id="bulk-answers-input" placeholder="Ejemplo: V,F,F,V,V,F,V,V,V,F,V,F..." class="w-full h-24 bg-slate-50 focus:bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-mono outline-none focus:ring-2 focus:ring-gold-500 resize-none"></textarea>
+                        <button onclick="window.loadBulkAnswers()" class="w-full mt-2 py-2 bg-navy-900 hover:bg-gold-600 text-white font-bold rounded-lg text-xs tracking-wider uppercase shadow-md transition-all font-sans">
                             Procesar Secuencia Escaneada
                         </button>
                     </div>
 
+                    <!-- Métricas -->
                     <div class="bg-slate-900 text-white rounded-xl shadow-sm border border-gold-600/30 p-5 font-mono">
-                        <h4 class="font-bold text-gold-400 text-sm border-b border-slate-800 pb-2 mb-3">
+                        <h4 class="font-bold text-gold-400 text-xs uppercase tracking-wider border-b border-slate-800 pb-2 mb-3">
                             Métricas de Captura
                         </h4>
                         <div class="space-y-3">
@@ -414,14 +416,14 @@
                 </div>
 
                 <!-- Hoja de Registro Virtual de 478 reactivos -->
-                <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col h-[650px]">
+                <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col h-[740px]">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-100 pb-3 mb-4 gap-2">
                         <div>
                             <h3 class="text-base font-bold text-navy-900 flex items-center gap-2">
                                 <span class="w-1.5 h-5 bg-gold-600 rounded-full"></span>
                                 Hoja Virtual de Registro Clínico (478 Reactivos MMPI-A)
                             </h3>
-                            <p class="text-xs text-slate-500">Haz clic sobre cualquier reactivo para modificar de forma manual su valor.</p>
+                            <p class="text-xs text-slate-500">Usa el dictado de voz, haz clic sobre el reactivo para cambiarlo o presiona [←] para borrarlo.</p>
                         </div>
                         <div class="flex gap-2 w-full sm:w-auto">
                             <button onclick="window.fillAllResponses('V')" class="px-2.5 py-1 text-[10px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded border border-emerald-200 transition-all">
@@ -437,11 +439,11 @@
                     <div id="items-grid-container" class="flex-grow overflow-y-auto custom-scrollbar border border-slate-100 rounded-lg p-3 bg-slate-50/50 grid grid-cols-5 sm:grid-cols-10 gap-2 font-mono text-xs"></div>
 
                     <div class="flex justify-between pt-4 gap-2 border-t border-slate-100 mt-4">
-                        <span class="text-xs text-slate-400 flex items-center gap-1">
+                        <span class="text-xs text-slate-400 flex items-center gap-1 font-sans">
                             <i class="fa-solid fa-circle-notch animate-spin text-emerald-500"></i>
-                            Los cambios se respaldan continuamente de forma segura en la nube.
+                            Sincronización en curso y autoguardado en marcha...
                         </span>
-                        <button onclick="window.switchTab('results')" class="px-6 py-2.5 bg-gradient-to-r from-navy-900 to-navy-800 hover:from-gold-600 hover:to-gold-700 text-white rounded-lg text-xs font-bold tracking-wider uppercase shadow-md transition-all flex items-center gap-2">
+                        <button onclick="window.switchTab('results')" class="px-6 py-2.5 bg-gradient-to-r from-navy-900 to-navy-800 hover:from-gold-600 hover:to-gold-700 text-white rounded-lg text-xs font-bold tracking-wider uppercase shadow-md transition-all flex items-center gap-2 font-sans">
                             Calcular Escalas y Gráfica
                             <i class="fa-solid fa-circle-arrow-right"></i>
                         </button>
@@ -461,10 +463,10 @@
                             <span class="w-1.5 h-5 bg-gold-600 rounded-full"></span>
                             Gráfica del Perfil Psicopedagógico de Adolescentes (Puntuaciones T)
                         </h3>
-                        <p class="text-xs text-slate-500">Línea de corte clínico estandarizada en T = 65 para población adolescente.</p>
+                        <p class="text-xs text-slate-500">Línea de corte clínico estandarizada en T = 65 para población de bachillerato/adolescente.</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 border border-red-200">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 border border-red-200 font-sans">
                             Zona de Alerta Clínica: T &ge; 65
                         </span>
                     </div>
@@ -486,14 +488,14 @@
                         </h3>
                         <p class="text-xs text-slate-500">Los resultados omiten de forma definitiva la fracción K para acatar los estándares empíricos de adolescentes.</p>
                     </div>
-                    <span class="text-xs font-bold text-gold-700 bg-gold-50 border border-gold-200/50 px-2.5 py-1 rounded">
+                    <span class="text-xs font-bold text-gold-700 bg-gold-50 border border-gold-200/50 px-2.5 py-1 rounded font-sans">
                         Perfil Adolescente Activo &bull; Sin Corrección K
                     </span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="min-w-full text-left border-collapse">
                         <thead>
-                            <tr class="border-b border-slate-200 text-slate-500 text-xs font-bold tracking-wider uppercase bg-slate-50">
+                            <tr class="border-b border-slate-200 text-slate-500 text-xs font-bold tracking-wider uppercase bg-slate-50 font-sans">
                                 <th class="p-3">Escala</th>
                                 <th class="p-3">Nombre Completo de la Dimensión</th>
                                 <th class="p-3 text-center">Puntaje Directo (Natural)</th>
@@ -502,7 +504,7 @@
                                 <th class="p-3">Interpretación Clínica Básica</th>
                             </tr>
                         </thead>
-                        <tbody id="scores-table-body" class="text-sm divide-y divide-slate-100">
+                        <tbody id="scores-table-body" class="text-sm divide-y divide-slate-100 font-sans">
                             <!-- Inyectado dinámicamente -->
                         </tbody>
                     </table>
@@ -510,7 +512,7 @@
             </div>
 
             <div class="flex justify-end pt-2 no-print">
-                <button onclick="window.switchTab('report')" class="px-6 py-3 bg-gradient-to-r from-gold-600 to-gold-700 hover:from-navy-900 hover:to-navy-800 text-white rounded-lg font-bold tracking-wider uppercase shadow-md transition-all flex items-center gap-2">
+                <button onclick="window.switchTab('report')" class="px-6 py-3 bg-gradient-to-r from-gold-600 to-gold-700 hover:from-navy-900 hover:to-navy-800 text-white rounded-lg font-bold tracking-wider uppercase shadow-md transition-all flex items-center gap-2 font-sans">
                     Generar Análisis Clínico y Psicopedagógico (IA)
                     <i class="fa-solid fa-brain"></i>
                 </button>
@@ -530,6 +532,10 @@
                     <button onclick="window.saveCurrentReportToDB(true)" class="flex-1 sm:flex-initial px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 text-xs">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                         Guardar Copia en Sistema
+                    </button>
+                    <button onclick="window.confirmActiveReportDelete()" class="flex-1 sm:flex-initial px-5 py-2.5 bg-red-50 hover:bg-red-600 hover:text-white text-red-600 font-bold rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 text-xs" title="Eliminar este expediente de la base de datos">
+                        <i class="fa-solid fa-trash-can"></i>
+                        Eliminar Expediente
                     </button>
                     <button onclick="window.print()" class="flex-1 sm:flex-initial px-5 py-2.5 bg-navy-900 hover:bg-gold-600 text-white font-bold rounded-lg shadow-md transition-all flex items-center justify-center gap-2 text-xs">
                         <i class="fa-solid fa-print"></i>
@@ -561,12 +567,12 @@
 
                 <div class="flex flex-col lg:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-4">
                     <div>
-                        <h3 class="text-lg font-black text-gold-400 flex items-center gap-2 font-mono">
+                        <h3 class="text-base font-black text-gold-400 flex items-center gap-2 font-mono">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                             Análisis Clínico y Psicopedagógico con Gemini 1.5 Flash
                         </h3>
-                        <p class="text-xs text-slate-300 leading-relaxed max-w-2xl mt-1">
-                            El asistente clínico de IA evaluará el perfil psicométrico de adolescencia (MMPI-A). Desarrollará una <strong class="text-gold-300">Valoración Clínica</strong> del estado de salud mental (ansiedad, depresión, etc.) y una <strong class="text-gold-300">Valoración Psicopedagógica</strong> (rendimiento escolar, adaptaciones curriculares en México).
+                        <p class="text-xs text-slate-300 leading-relaxed max-w-2xl mt-1 font-sans">
+                            El asistente clínico de IA evaluará el perfil psicométrico de adolescencia (MMPI-A). Desarrollará una <strong class="text-gold-300 font-bold">Valoración Clínica</strong> del estado de salud mental (ansiedad, depresión, etc.) y una <strong class="text-gold-300 font-bold">Valoración Psicopedagógica</strong> (rendimiento escolar, adaptaciones curriculares en México).
                         </p>
                     </div>
                     <button id="run-ai-analysis-btn" onclick="window.triggerGeminiAnalysis()" class="px-6 py-3 bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold rounded-lg text-xs tracking-wider uppercase shadow-lg transition-all flex items-center gap-2 shrink-0">
@@ -580,7 +586,7 @@
                     <label class="block text-xs font-bold text-slate-300 uppercase tracking-wide">¿Deseas realizar una pregunta de caso específica sobre la salud mental u orientación del estudiante?</label>
                     <div class="flex gap-2">
                         <input type="text" id="ai-custom-query" placeholder="Ej: ¿Qué adecuaciones específicas dentro del aula de clases se recomiendan para mitigar su nivel de retraimiento social?" class="flex-grow bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:ring-2 focus:ring-gold-500 outline-none">
-                        <button onclick="window.triggerGeminiQuery()" class="px-4 py-2 bg-slate-700 hover:bg-gold-500 hover:text-slate-950 text-white font-bold rounded-lg text-xs transition-all tracking-wider uppercase font-sans">
+                        <button onclick="window.triggerGeminiQuery()" class="px-4 py-2 bg-slate-700 hover:bg-gold-500 hover:text-slate-950 text-white font-bold rounded-lg text-xs transition-all tracking-wider uppercase">
                             Consultar Supervisor IA
                         </button>
                     </div>
@@ -610,13 +616,13 @@
                 
                 <div class="border-b-4 border-navy-900 pb-6 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-4 text-center md:text-left flex-col md:flex-row">
-                        <div class="bg-white p-1 rounded border border-slate-300 w-20 h-20 flex items-center justify-center shrink-0">
+                        <div class="bg-white p-1 rounded border border-slate-300 w-20 h-20 flex items-center justify-center shrink-0 overflow-hidden">
                             <img 
                                 id="report-logo" 
                                 src="https://lh3.googleusercontent.com/d/1ao9olFJOvSPvgmeyLJhkD1P0Pmq_R3T2" 
                                 alt="Escudo de la Institución" 
                                 class="object-contain w-full h-full"
-                                onerror="this.src='Gemini_Generated_Image_ob1grpob1grpob1g-removebg-preview.png'; this.onerror=function(){window.handleLogoError(this);};"
+                                onerror="window.handleLogoError(this)"
                             >
                         </div>
                         <div class="text-center md:text-left font-sans">
@@ -638,14 +644,14 @@
                 </div>
 
                 <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 text-sm mb-8 font-sans">
-                    <div><strong class="text-navy-950">Alumno Evaluado:</strong> <span id="r-name" class="text-slate-700 font-medium font-sans">--</span></div>
-                    <div><strong class="text-navy-950">Nº de Expediente / Folio:</strong> <span id="r-id" class="text-slate-700 font-medium font-mono font-bold">--</span></div>
-                    <div><strong class="text-navy-950">Edad del Alumno:</strong> <span id="r-age" class="text-slate-700 font-medium font-sans">-- años</span></div>
-                    <div><strong class="text-navy-950">Baremos Normativos:</strong> <span id="r-gender" class="text-slate-700 font-medium font-sans">--</span></div>
-                    <div class="md:col-span-2"><strong class="text-navy-950">Orientador(a) Escolar Responsable:</strong> <span id="r-evaluator" class="text-slate-700 font-medium font-sans">--</span></div>
+                    <div><strong class="text-navy-950 font-bold">Alumno Evaluado:</strong> <span id="r-name" class="text-slate-700 font-medium">--</span></div>
+                    <div><strong class="text-navy-950 font-bold">Nº de Expediente / Folio:</strong> <span id="r-id" class="text-slate-700 font-medium font-mono font-bold">--</span></div>
+                    <div><strong class="text-navy-950 font-bold">Edad del Alumno:</strong> <span id="r-age" class="text-slate-700 font-medium">-- años</span></div>
+                    <div><strong class="text-navy-950 font-bold">Baremos Normativos:</strong> <span id="r-gender" class="text-slate-700 font-medium">--</span></div>
+                    <div class="md:col-span-2"><strong class="text-navy-950 font-bold">Orientador(a) Escolar Responsable:</strong> <span id="r-evaluator" class="text-slate-700 font-medium">--</span></div>
                     <div class="md:col-span-2 border-t border-slate-200 pt-2 mt-1">
-                        <strong class="text-navy-950 block mb-1">Motivo de Canalización o Valoración:</strong>
-                        <span id="r-reason" class="text-slate-600 block text-xs leading-relaxed font-sans">--</span>
+                        <strong class="text-navy-950 block mb-1 font-bold">Motivo de Canalización o Valoración:</strong>
+                        <span id="r-reason" class="text-slate-600 block text-xs leading-relaxed">--</span>
                     </div>
                 </div>
 
@@ -681,7 +687,7 @@
                     </div>
 
                     <div class="bg-gold-50/50 p-5 rounded-lg border border-gold-200/50 font-sans">
-                        <h5 class="text-xs font-bold text-gold-800 uppercase tracking-wider mb-2">Conclusiones Integrales e Hipótesis Diagnóstica</h5>
+                        <h5 class="text-xs font-bold text-gold-800 uppercase tracking-wider mb-2 font-bold">Conclusiones Integrales e Hipótesis Diagnóstica</h5>
                         <div id="ai-diagnosis-output" class="text-slate-700 leading-relaxed text-xs italic font-serif">
                             Esperando consolidación de conclusiones del caso...
                         </div>
@@ -693,7 +699,7 @@
                             IV. Plan de Intervención y Adecuaciones Curriculares
                         </h4>
                         <div id="ai-interventions-output" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <p class="text-slate-400 italic text-xs col-span-2 font-sans">Esperando asignación de adecuaciones por el motor de IA...</p>
+                            <p class="text-slate-400 italic text-xs col-span-2 font-sans font-sans">Esperando asignación de adecuaciones por el motor de IA...</p>
                         </div>
                     </div>
 
@@ -705,8 +711,8 @@
                         <!-- Firma Unificada Departamento Psicopedagógico Únicamente -->
                         <div class="flex justify-center text-center text-xs mt-6">
                             <div class="flex flex-col items-center font-sans">
-                                <div class="w-72 border-b border-slate-400 h-20"></div>
-                                <span class="font-bold text-navy-950 mt-3 block uppercase tracking-wider text-sm font-sans">DEPARTAMENTO PSICOPEDAGÓGICO</span>
+                                <div class="w-72 border-b border-slate-400 h-20 font-sans"></div>
+                                <span class="font-bold text-navy-950 mt-3 block uppercase tracking-wider text-sm font-sans font-bold">DEPARTAMENTO PSICOPEDAGÓGICO</span>
                                 <span class="text-slate-400 text-xs font-sans">Firma y Sello de Validación Institucional</span>
                             </div>
                         </div>
@@ -725,7 +731,7 @@
                             <span class="w-1.5 h-5 bg-gold-600 rounded-full"></span>
                             Bandeja de Expedientes Guardados
                         </h3>
-                        <p class="text-xs text-slate-500">Historial de capturas registradas para su recuperación, edición o eliminación definitiva en la nube.</p>
+                        <p class="text-xs text-slate-500 font-sans">Historial de capturas registradas para su recuperación, edición o eliminación definitiva en la nube o de manera local.</p>
                     </div>
                     <div class="flex items-center gap-2 w-full md:w-auto">
                         <div class="relative flex-grow md:flex-initial">
@@ -745,7 +751,7 @@
                     </div>
                     <div>
                         <h4 class="font-bold text-navy-950 text-sm">Sin expedientes registrados</h4>
-                        <p class="text-xs text-slate-500 max-w-xs mx-auto">La base de datos se encuentra completamente vacía y lista para iniciar tus capturas.</p>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto font-sans">La base de datos se encuentra completamente vacía y lista para iniciar tus capturas.</p>
                     </div>
                 </div>
             </div>
@@ -754,16 +760,12 @@
     </main>
 
     <!-- Pie de Página Institucional -->
-    <footer class="bg-navy-950 text-slate-400 py-4 text-center border-t border-navy-900 text-xs no-print mt-auto">
+    <footer class="bg-navy-950 text-slate-400 py-4 text-center border-t border-navy-900 text-xs no-print mt-auto font-sans">
         <p>&copy; 2026 Departamento Psicopedagógico Institucional CEUT. Todos los derechos reservados.</p>
     </footer>
 
     <!-- LÓGICA CORE DE CALIFICACIÓN Y CLOUD STORAGE -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
+    <script>
         window.responses = Array(479).fill('U'); // Ítems 1 a 478
         window.chartInstance = null;
         window.tScores = {};
@@ -771,8 +773,10 @@
         window.activeFocusIndex = 1;
         window.savedReports = [];
         let autosaveTimeout = null;
+        let speechRecognitionInstance = null;
+        let isListeningSpeech = false;
 
-        // Configuración oficial de tu proyecto Firebase
+        // Configuración oficial de tu proyecto Firebase mmpi-a-ceut
         const firebaseConfig = {
             apiKey: "AIzaSyDxTRPALjL6uFcJ4Wz-f72-L9ra4bLG6iE",
             authDomain: "mmpi-a-ceut.firebaseapp.com",
@@ -839,6 +843,7 @@
             Si: "Si - Introversión Social (Incomodidad en Grupos)"
         };
 
+        // Claves de Respuesta del MMPI-A (Estandarizadas)
         const SCORING_KEYS = {
             L: { V: [], F: [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345, 375, 405, 435] },
             F1: { V: [14, 23, 27, 31, 33, 34, 35, 48, 54, 56, 65, 75, 83, 112, 115, 156, 168, 184, 199, 202, 205, 218, 226, 244], F: [] },
@@ -925,64 +930,166 @@
             }
         }
 
+        // Función específica para limpiar la respuesta activa (Dejar en '?')
+        function clearActiveResponse() {
+            const idx = window.activeFocusIndex;
+            updateItemValue(idx, 'U');
+            processAllCalculations();
+            triggerAutosave();
+            window.showToast("Reactivo " + idx + " restablecido.", "info");
+        }
+
+        function toggleSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (!SpeechRecognition) {
+                window.showToast("Tu navegador no es compatible con el reconocimiento de voz de Google. Utiliza Chrome u Opera.", "error");
+                return;
+            }
+
+            if (isListeningSpeech) {
+                if (speechRecognitionInstance) {
+                    speechRecognitionInstance.stop();
+                }
+                return;
+            }
+
+            speechRecognitionInstance = new SpeechRecognition();
+            speechRecognitionInstance.lang = 'es-MX';
+            speechRecognitionInstance.continuous = true;
+            speechRecognitionInstance.interimResults = false;
+
+            speechRecognitionInstance.onstart = () => {
+                isListeningSpeech = true;
+                updateSpeechUIState(true);
+                window.showToast("Micrófono Clínico de Dictado iniciado. Di 'Verdadero' o 'Falso'...", "success");
+            };
+
+            speechRecognitionInstance.onresult = (event) => {
+                const resultIndex = event.resultIndex;
+                const transcript = event.results[resultIndex][0].transcript.trim().toLowerCase();
+                processVoiceCommand(transcript);
+            };
+
+            speechRecognitionInstance.onerror = (e) => {
+                console.error("Error en dictado de voz:", e);
+                window.showToast("El dictado se detuvo por inactividad o ruido.", "info");
+                speechRecognitionInstance.stop();
+            };
+
+            speechRecognitionInstance.onend = () => {
+                isListeningSpeech = false;
+                updateSpeechUIState(false);
+            };
+
+            speechRecognitionInstance.start();
+        }
+
+        function updateSpeechUIState(active) {
+            const btnText = document.getElementById('voice-btn-text');
+            const btnIcon = document.getElementById('voice-btn-icon');
+            const statusBadge = document.getElementById('voice-status-badge');
+            const pulse = document.getElementById('voice-pulse-indicator');
+            const toggleBtn = document.getElementById('toggle-voice-btn');
+
+            if (!toggleBtn) return;
+
+            if (active) {
+                toggleBtn.className = "w-full py-3 bg-red-600 hover:bg-red-700 text-white font-black rounded-lg text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 shadow-lg font-sans";
+                if (btnText) btnText.innerText = "Detener Dictado Clínico";
+                if (btnIcon) {
+                    btnIcon.className = "fa-solid fa-microphone text-sm";
+                }
+                if (statusBadge) {
+                    statusBadge.className = "px-2 py-0.5 bg-red-500/25 border border-red-500 text-red-300 text-[9px] font-bold rounded-full uppercase animate-pulse";
+                    statusBadge.innerText = "Escuchando";
+                }
+                if (pulse) pulse.classList.remove('hidden');
+            } else {
+                toggleBtn.className = "w-full py-3 bg-gold-500 hover:bg-gold-600 text-slate-950 font-black rounded-lg text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 shadow-lg font-sans";
+                if (btnText) btnText.innerText = "Iniciar Dictado Clínico";
+                if (btnIcon) {
+                    btnIcon.className = "fa-solid fa-microphone-slash text-sm";
+                }
+                if (statusBadge) {
+                    statusBadge.className = "px-2 py-0.5 bg-slate-800 border border-slate-700 text-slate-400 text-[9px] font-bold rounded-full uppercase";
+                    statusBadge.innerText = "Inactivo";
+                }
+                if (pulse) pulse.classList.add('hidden');
+            }
+        }
+
+        function processVoiceCommand(phrase) {
+            const display = document.getElementById('voice-detected-command');
+            if (display) {
+                display.innerText = '"' + phrase + '"';
+            }
+
+            const cleanPhrase = phrase.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").trim();
+
+            if (cleanPhrase === "verdadero" || cleanPhrase === "sí" || cleanPhrase === "si") {
+                updateItemValue(window.activeFocusIndex, 'V');
+                highlightAndFocusNext();
+                triggerAutosave();
+                window.showToast("Ítem " + (window.activeFocusIndex - 1 === 0 ? 478 : window.activeFocusIndex - 1) + " marcado Verdadero", "success");
+            } else if (cleanPhrase === "falso" || cleanPhrase === "no") {
+                updateItemValue(window.activeFocusIndex, 'F');
+                highlightAndFocusNext();
+                triggerAutosave();
+                window.showToast("Ítem " + (window.activeFocusIndex - 1 === 0 ? 478 : window.activeFocusIndex - 1) + " marcado Falso", "success");
+            } else if (cleanPhrase === "borrar" || cleanPhrase === "limpiar" || cleanPhrase === "quitar" || cleanPhrase === "deshacer") {
+                updateItemValue(window.activeFocusIndex, 'U');
+                processAllCalculations();
+                triggerAutosave();
+                window.showToast("Ítem " + window.activeFocusIndex + " restablecido.", "info");
+            } else if (cleanPhrase === "siguiente" || cleanPhrase === "adelante" || cleanPhrase === "avanzar") {
+                highlightAndFocusNext();
+            } else if (cleanPhrase === "atrás" || cleanPhrase === "anterior" || cleanPhrase === "regresar") {
+                highlightAndFocusPrev();
+            }
+        }
+
         async function initFirebase() {
+            if (typeof firebase === 'undefined') {
+                console.warn("Firebase no está disponible localmente. Se trabajará en memoria.");
+                updateCloudStatus(false);
+                loadSavedReportsFromLocalStorage();
+                return;
+            }
+
             try {
-                // Inicialización correcta usando la API Modular de Firebase v10
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                auth = getAuth(app);
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+                auth = firebase.auth();
 
                 try {
-                    const credential = await signInAnonymously(auth);
-                    currentUser = credential.user;
+                    const cred = await auth.signInAnonymously();
+                    currentUser = cred.user;
                     updateCloudStatus(true);
-                    
-                    const restrictedBanner = document.getElementById('firebase-restricted-warning');
-                    if (restrictedBanner) restrictedBanner.classList.add('hidden');
-
-                    window.showToast("Conexión activa con el servidor psicopedagógico (Nube).", "success");
                     setupRealtimeListener();
-                } catch (authError) {
-                    console.error("Fallo de autenticación anónima:", authError);
+                } catch (e) {
+                    console.error("Acceso a la nube denegado o desactivado:", e);
                     updateCloudStatus(false);
-
-                    if (authError.code === 'auth/admin-restricted-operation') {
-                        const restrictedBanner = document.getElementById('firebase-restricted-warning');
-                        if (restrictedBanner) {
-                            restrictedBanner.classList.remove('hidden');
-                        }
-                        window.showToast("Firebase bloqueado: Restricción de acceso anónimo activa.", "error");
-                    } else {
-                        window.showToast("La nube rechazó las credenciales. Modo local activo.", "info");
-                    }
                     loadSavedReportsFromLocalStorage();
                 }
-
-            } catch (error) {
-                console.error("Fallo general al iniciar Firebase:", error);
+            } catch (err) {
+                console.error("Fallo general al iniciar base remota:", err);
                 updateCloudStatus(false);
-                window.showToast("Conectando en base de contingencia local.", "info");
                 loadSavedReportsFromLocalStorage();
             }
         }
 
         function setupRealtimeListener() {
             if (!db || !currentUser) return;
-            
-            // Suscripción reactiva en tiempo real
-            const colRef = collection(db, 'artifacts', 'mmpi-a-ceut', 'users', currentUser.uid, 'evaluaciones');
-            
-            onSnapshot(colRef, (snapshot) => {
-                const list = [];
-                snapshot.forEach((doc) => {
-                    list.push(doc.data());
-                });
-                window.savedReports = list;
-                localStorage.setItem('mmpi_saved_reports', JSON.stringify(list));
+            const path = db.collection('artifacts').doc('mmpi-a-ceut').collection('users').doc(currentUser.uid).collection('evaluaciones');
+            path.onSnapshot((snap) => {
+                const buffer = [];
+                snap.forEach((doc) => buffer.push(doc.data()));
+                window.savedReports = buffer;
+                localStorage.setItem('mmpi_saved_reports', JSON.stringify(buffer));
                 renderArchiveUI();
-            }, (error) => {
-                console.error("Fallo de suscripción en tiempo real:", error);
-                window.showToast("Ejecutando bandeja en modo de contingencia local.", "info");
+            }, (err) => {
+                console.error("Error al escuchar cambios en Firestore:", err);
                 loadSavedReportsFromLocalStorage();
             });
         }
@@ -1001,7 +1108,7 @@
                 txt.innerText = "Nube Conectada";
                 if (autosaveText) {
                     autosaveText.innerText = "Cambios guardados en vivo en tu base de datos de la nube.";
-                    autosaveText.className = "font-medium text-slate-600 text-xs";
+                    autosaveText.className = "font-medium text-slate-600 text-xs font-sans";
                 }
             } else {
                 badge.className = "flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[10px] font-bold uppercase tracking-wider rounded-full transition-all duration-300";
@@ -1009,7 +1116,7 @@
                 txt.innerText = "Guardado Local Activo";
                 if (autosaveText) {
                     autosaveText.innerText = "Sin conexión en la nube. Tus datos se guardan de forma local en tu navegador.";
-                    autosaveText.className = "font-medium text-amber-600 text-xs";
+                    autosaveText.className = "font-medium text-amber-600 text-xs font-sans";
                 }
             }
         }
@@ -1023,7 +1130,7 @@
             const autosaveText = document.getElementById('cloud-sync-text');
             if (autosaveText) {
                 autosaveText.innerText = "Sincronizando cambios en curso...";
-                autosaveText.className = "font-medium text-amber-500 animate-pulse text-xs";
+                autosaveText.className = "font-medium text-amber-500 animate-pulse text-xs font-sans";
             }
 
             clearTimeout(autosaveTimeout);
@@ -1037,7 +1144,7 @@
             const container = document.getElementById('toast-container');
             if (!container) return;
             const toast = document.createElement('div');
-            toast.className = "p-4 rounded-lg shadow-lg text-white text-xs font-bold transition-all duration-300 transform translate-y-2 pointer-events-auto flex items-center gap-2 max-w-sm z-50";
+            toast.className = "p-4 rounded-lg shadow-lg text-white text-xs font-bold transition-all duration-300 transform translate-y-2 pointer-events-auto flex items-center gap-2 max-w-sm z-50 font-sans";
             
             if (type === "success") {
                 toast.classList.add("bg-navy-950", "border-l-4", "border-emerald-500");
@@ -1100,7 +1207,7 @@
             if (field) {
                 field.value = generatedFolio;
             }
-            window.showToast("Nuevo Folio de Expediente Generado: " + generatedFolio, "info");
+            window.showToast("Nuevo Folio Generado: " + generatedFolio, "info");
             triggerAutosave();
             return generatedFolio;
         }
@@ -1135,19 +1242,18 @@
                 }
             };
 
-            // Guardar localmente primero (Consistencia garantizada)
             saveLocalFallback(evalDoc, false);
 
             if (db && currentUser) {
                 try {
-                    const docRef = doc(db, 'artifacts', 'mmpi-a-ceut', 'users', currentUser.uid, 'evaluaciones', expId);
-                    await setDoc(docRef, evalDoc);
+                    const docRef = db.collection('artifacts').doc('mmpi-a-ceut').collection('users').doc(currentUser.uid).collection('evaluaciones').doc(expId);
+                    await docRef.set(evalDoc);
                     updateCloudStatus(true);
                     if (showAlert) window.showToast("Expediente escolar guardado en la nube.", "success");
                 } catch (err) {
                     console.error("Error guardando en Firestore:", err);
                     updateCloudStatus(false);
-                    if (showAlert) window.showToast("No se pudo subir a la nube. Guardado de forma local.", "info");
+                    if (showAlert) window.showToast("Guardado local activo.", "info");
                 }
             } else {
                 updateCloudStatus(false);
@@ -1170,11 +1276,7 @@
         function loadSavedReportsFromLocalStorage() {
             try {
                 const stored = localStorage.getItem('mmpi_saved_reports');
-                if (stored) {
-                    window.savedReports = JSON.parse(stored);
-                } else {
-                    window.savedReports = [];
-                }
+                window.savedReports = stored ? JSON.parse(stored) : [];
             } catch (e) {
                 console.error("Fallo al leer LocalStorage:", e);
                 window.savedReports = [];
@@ -1216,7 +1318,6 @@
                     day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
                 });
 
-                // Detectar elevaciones clínicas de alerta
                 const elevations = [];
                 const clinicalKeys = ['Hs', 'D', 'Hy', 'Pd', 'Pa', 'Pt', 'Sc', 'Ma', 'Si'];
                 clinicalKeys.forEach((k) => {
@@ -1236,7 +1337,7 @@
                 const card = document.createElement('div');
                 card.className = "bg-slate-50 rounded-xl border border-slate-200 p-4 hover:border-gold-500 hover:shadow-md transition-all flex flex-col justify-between space-y-4";
                 card.innerHTML = `
-                    <div class="space-y-1">
+                    <div class="space-y-1 font-sans">
                         <div class="flex items-start justify-between">
                             <span class="text-[9px] font-bold text-navy-600 bg-navy-50 border border-navy-200 rounded px-1.5 py-0.5 uppercase tracking-wide font-mono">${rep.genero === 'male' ? 'HOMBRE' : 'MUJER'} • ${rep.edad} AÑOS</span>
                             <span class="text-[10px] text-slate-400 font-medium">${repDate}</span>
@@ -1244,28 +1345,23 @@
                         <h4 class="font-bold text-navy-950 text-sm tracking-tight">${rep.nombre}</h4>
                         <p class="text-[10px] text-slate-500 font-mono">Folio: ${rep.id}</p>
                     </div>
-                    <div class="border-t border-b border-slate-200/60 py-2">
+                    <div class="border-t border-b border-slate-200/60 py-2 font-sans">
                         <span class="text-[10px] font-bold text-slate-400 block uppercase tracking-wider mb-1 font-sans">Elevaciones Clínicas (T &ge; 65):</span>
                         <div class="flex flex-wrap gap-1">${alertBadgesHTML}</div>
                     </div>
-                    <div class="flex justify-between items-center gap-1 pt-1">
-                        <button id="restore-btn-${rep.id}" class="px-3 py-1.5 bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold rounded-lg text-xs transition-all flex items-center gap-1">
+                    <div class="flex justify-between items-center gap-1 pt-1 font-sans">
+                        <button onclick="window.restoreSavedReport('${rep.id}')" class="px-3 py-1.5 bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-white font-bold rounded-lg text-xs transition-all flex items-center gap-1 font-sans">
                             <i class="fa-solid fa-file-arrow-up"></i> Cargar
                         </button>
-                        <button id="backup-btn-${rep.id}" class="p-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs transition-all" title="Exportar Archivo">
+                        <button onclick="window.downloadBackupJSONForSingle('${rep.id}')" class="p-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs transition-all" title="Exportar Archivo">
                             <i class="fa-solid fa-file-export"></i>
                         </button>
-                        <button id="delete-btn-${rep.id}" class="px-2.5 py-1.5 bg-red-50 hover:bg-red-600 hover:text-white text-red-600 font-bold rounded-lg text-xs transition-all">
+                        <button onclick="window.confirmReportDelete('${rep.id}')" class="px-2.5 py-1.5 bg-red-50 hover:bg-red-600 hover:text-white text-red-600 font-bold rounded-lg text-xs transition-all font-sans">
                             <i class="fa-solid fa-trash-can"></i> Eliminar
                         </button>
                     </div>
                 `;
                 container.appendChild(card);
-
-                // Asignar controladores de eventos nativos
-                document.getElementById(`restore-btn-${rep.id}`).onclick = () => window.restoreSavedReport(rep.id);
-                document.getElementById(`backup-btn-${rep.id}`).onclick = () => window.downloadBackupJSONForSingle(rep.id);
-                document.getElementById(`delete-btn-${rep.id}`).onclick = () => window.confirmReportDelete(rep.id);
             });
         }
 
@@ -1294,8 +1390,8 @@
         async function executeReportDelete(id) {
             if (db && currentUser) {
                 try {
-                    const docRef = doc(db, 'artifacts', 'mmpi-a-ceut', 'users', currentUser.uid, 'evaluaciones', id);
-                    await deleteDoc(docRef);
+                    const docRef = db.collection('artifacts').doc('mmpi-a-ceut').collection('users').doc(currentUser.uid).collection('evaluaciones').doc(id);
+                    await docRef.delete();
                 } catch (err) {
                     console.error("Error al borrar de Firestore:", err);
                 }
@@ -1305,6 +1401,37 @@
             localStorage.setItem('mmpi_saved_reports', JSON.stringify(window.savedReports));
             window.showToast("Expediente escolar removido permanentemente.", "info");
             renderArchiveUI();
+        }
+
+        function confirmActiveReportDelete() {
+            const expId = document.getElementById('patient-id').value.trim();
+            const name = document.getElementById('patient-name').value.trim() || 'este expediente';
+            if (!expId) {
+                window.showToast("No hay ningún expediente activo cargado para eliminar.", "error");
+                return;
+            }
+            triggerConfirmModal(
+                "¿Eliminar Expediente Activo?",
+                "Se borrará de forma permanente el expediente de \"" + name + "\" con folio " + expId + " de la base de datos tanto local como en la nube. Esta acción no se puede deshacer.",
+                () => { executeActiveReportDelete(expId); }
+            );
+        }
+
+        async function executeActiveReportDelete(id) {
+            if (db && currentUser) {
+                try {
+                    const docRef = db.collection('artifacts').doc('mmpi-a-ceut').collection('users').doc(currentUser.uid).collection('evaluaciones').doc(id);
+                    await docRef.delete();
+                } catch (err) {
+                    console.error("Error al borrar de Firestore en expediente activo:", err);
+                }
+            }
+
+            window.savedReports = window.savedReports.filter((x) => x.id !== id);
+            localStorage.setItem('mmpi_saved_reports', JSON.stringify(window.savedReports));
+            window.showToast("Expediente removido del sistema con éxito.", "info");
+            resetAllData();
+            switchTab('inputs');
         }
 
         function downloadBackupJSONForSingle(id) {
@@ -1360,159 +1487,6 @@
             reader.readAsText(file);
         }
 
-        function clearActiveResponse() {
-            updateItemValue(window.activeFocusIndex, 'U');
-            processAllCalculations();
-            triggerAutosave();
-            window.showToast("Respuesta del reactivo " + window.activeFocusIndex + " borrada.", "info");
-        }
-
-        /* Lógicas de Dictado por Voz Clínico (Web Speech API) */
-        let recognition = null;
-        let isVoiceDictating = false;
-
-        function initVoiceRecognition() {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SpeechRecognition) {
-                return null;
-            }
-            
-            const rec = new SpeechRecognition();
-            rec.lang = 'es-MX';
-            rec.continuous = true;
-            rec.interimResults = false;
-            rec.maxAlternatives = 1;
-
-            rec.onstart = () => {
-                isVoiceDictating = true;
-                updateVoiceUI(true);
-            };
-
-            rec.onresult = (event) => {
-                const lastResultIndex = event.results.length - 1;
-                const transcript = event.results[lastResultIndex][0].transcript.trim().toLowerCase();
-                processVoiceCommand(transcript);
-            };
-
-            rec.onerror = (event) => {
-                console.error("Error en reconocimiento de voz:", event.error);
-                if (event.error === 'not-allowed') {
-                    window.showToast("Permiso de micrófono denegado.", "error");
-                    stopVoiceRecognition();
-                }
-            };
-
-            rec.onend = () => {
-                if (isVoiceDictating) {
-                    try {
-                        rec.start();
-                    } catch (e) {
-                        console.error("Fallo al reiniciar el reconocimiento:", e);
-                    }
-                } else {
-                    updateVoiceUI(false);
-                }
-            };
-
-            return rec;
-        }
-
-        function toggleVoiceDictation() {
-            if (!recognition) {
-                recognition = initVoiceRecognition();
-            }
-
-            if (!recognition) {
-                window.showToast("Tu navegador no soporta el reconocimiento de voz (Web Speech API). Intenta con Google Chrome o Microsoft Edge.", "error");
-                return;
-            }
-
-            if (isVoiceDictating) {
-                stopVoiceRecognition();
-            } else {
-                startVoiceRecognition();
-            }
-        }
-
-        function startVoiceRecognition() {
-            if (!recognition) return;
-            isVoiceDictating = true;
-            try {
-                recognition.start();
-                window.showToast("Dictado por voz activo. Habla con claridad.", "success");
-            } catch (e) {
-                console.error("Fallo al iniciar el reconocimiento:", e);
-            }
-        }
-
-        function stopVoiceRecognition() {
-            if (!recognition) return;
-            isVoiceDictating = false;
-            try {
-                recognition.stop();
-                window.showToast("Dictado por voz desactivado.", "info");
-            } catch (e) {
-                console.error("Fallo al detener el reconocimiento:", e);
-            }
-            updateVoiceUI(false);
-        }
-
-        function updateVoiceUI(active) {
-            const btn = document.getElementById('voice-dictation-btn');
-            const micIcon = document.getElementById('voice-mic-icon');
-            const btnText = document.getElementById('voice-btn-text');
-            const feedbackPanel = document.getElementById('voice-feedback-panel');
-            const voiceBadge = document.getElementById('voice-badge');
-            
-            if (!btn || !micIcon || !btnText || !feedbackPanel) return;
-
-            if (active) {
-                btn.className = "w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs tracking-wider uppercase shadow-md transition-all flex items-center justify-center gap-2 animate-pulse";
-                micIcon.className = "fa-solid fa-microphone-lines animate-bounce";
-                btnText.innerText = "Detener Dictado";
-                feedbackPanel.classList.remove('hidden');
-                if (voiceBadge) voiceBadge.classList.remove('hidden');
-            } else {
-                btn.className = "w-full py-2.5 bg-navy-800 hover:bg-navy-700 text-white font-bold rounded-lg text-xs tracking-wider uppercase shadow-md transition-all flex items-center justify-center gap-2";
-                micIcon.className = "fa-solid fa-microphone";
-                btnText.innerText = "Iniciar Dictado por Voz";
-                feedbackPanel.classList.add('hidden');
-                if (voiceBadge) voiceBadge.classList.add('hidden');
-            }
-        }
-
-        function processVoiceCommand(transcript) {
-            const lastCmdSpan = document.getElementById('voice-last-command');
-            if (lastCmdSpan) {
-                lastCmdSpan.innerText = `"${transcript}"`;
-            }
-
-            // Mapeo de comandos hablados
-            if (transcript.includes('verdadero') || transcript === 'v' || transcript === 'uve' || transcript === 've' || transcript === 'b' || transcript === 'uno' || transcript === 'sí' || transcript === 'si') {
-                updateItemValue(window.activeFocusIndex, 'V');
-                highlightAndFocusNext();
-                triggerAutosave();
-                window.showToast("V: Registrado en reactivo " + (window.activeFocusIndex === 1 ? 478 : window.activeFocusIndex - 1), "success");
-            }
-            else if (transcript.includes('falso') || transcript === 'f' || transcript === 'efe' || transcript === 'no' || transcript === 'cero' || transcript === 'dos') {
-                updateItemValue(window.activeFocusIndex, 'F');
-                highlightAndFocusNext();
-                triggerAutosave();
-                window.showToast("F: Registrado en reactivo " + (window.activeFocusIndex === 1 ? 478 : window.activeFocusIndex - 1), "success");
-            }
-            else if (transcript.includes('borrar') || transcript.includes('limpiar') || transcript.includes('quitar') || transcript.includes('eliminar')) {
-                clearActiveResponse();
-            }
-            else if (transcript.includes('atrás') || transcript.includes('anterior') || transcript.includes('regresar') || transcript.includes('volver')) {
-                highlightAndFocusPrev();
-                window.showToast("Foco en reactivo " + window.activeFocusIndex, "info");
-            }
-            else if (transcript.includes('siguiente') || transcript.includes('avanzar') || transcript.includes('abajo')) {
-                highlightAndFocusNext();
-                window.showToast("Foco en reactivo " + window.activeFocusIndex, "info");
-            }
-        }
-
         function applyDataToUI(data) {
             document.getElementById('patient-name').value = data.nombre || '';
             document.getElementById('patient-id').value = data.id || '';
@@ -1543,7 +1517,7 @@
                 if (data.informeHTML.intervenciones) {
                     intervContainer.innerHTML = data.informeHTML.intervenciones;
                 } else {
-                    intervContainer.innerHTML = '<p class="text-slate-400 italic text-xs col-span-2 font-sans">Sin intervenciones asignadas.</p>';
+                    intervContainer.innerHTML = '<p class="text-slate-400 italic text-xs col-span-2 font-sans font-sans">Sin intervenciones asignadas.</p>';
                 }
             }
             switchTab('inputs');
@@ -1555,7 +1529,6 @@
             
             if (!quickActive || tabHidden) return;
 
-            // Evitar conflictos con elementos de texto activos
             if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') {
                 return;
             }
@@ -1571,9 +1544,9 @@
                 updateItemValue(window.activeFocusIndex, 'F');
                 highlightAndFocusNext();
                 triggerAutosave();
-            } else if (key === 'BACKSPACE' || key === 'DELETE') {
+            } else if (e.key === 'Backspace' || e.key === 'Delete') {
                 e.preventDefault();
-                window.clearActiveResponse();
+                clearActiveResponse();
             } else if (e.key === 'ArrowRight') {
                 highlightAndFocusNext();
             } else if (e.key === 'ArrowLeft') {
@@ -1649,7 +1622,6 @@
                 const sd = normSet[scale].sd;
                 const rawVal = window.rawScores[scale];
 
-                // Puntuación T lineal estándar oficial
                 const tVal = 50 + 10 * ((rawVal - mean) / sd);
                 window.tScores[scale] = Math.max(30, Math.min(110, Math.round(tVal)));
             }
@@ -1749,7 +1721,7 @@
                     <td class="p-3 font-bold text-navy-900">${scale}</td>
                     <td class="p-3 text-slate-600 font-sans">${scaleMetaData[scale]}</td>
                     <td class="p-3 text-center font-semibold text-slate-700">${raw}</td>
-                    <td class="p-3 text-center text-slate-400 font-mono text-xs">No aplica (MMPI-A)</td>
+                    <td class="p-3 text-center text-slate-400 font-mono text-xs font-sans">No aplica (MMPI-A)</td>
                     <td class="p-3 text-center font-black text-base text-navy-950">${tVal}</td>
                     <td class="p-3"><span class="px-2.5 py-1 rounded text-xs ${tagClass} font-sans">${tagText}</span></td>
                 `;
@@ -1835,10 +1807,10 @@
             document.getElementById('tab-btn-reactivos').className = "py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none transition-all";
             document.getElementById('tab-btn-results').className = "py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none transition-all";
             document.getElementById('tab-btn-report').className = "py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none transition-all";
-            document.getElementById('tab-btn-archive').className = "py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none transition-all relative";
+            document.getElementById('tab-btn-archive').className = "py-3 px-5 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-navy-900 focus:outline-none transition-all relative font-sans";
 
             document.getElementById("section-" + tabId).classList.remove('hidden');
-            document.getElementById("tab-btn-" + tabId).className = "py-3 px-5 text-sm font-semibold border-b-2 border-gold-600 text-navy-900 focus:outline-none flex items-center gap-2 transition-all relative";
+            document.getElementById("tab-btn-" + tabId).className = "py-3 px-5 text-sm font-semibold border-b-2 border-gold-600 text-navy-900 focus:outline-none flex items-center gap-2 transition-all relative font-sans";
 
             if (tabId === 'results' || tabId === 'report') {
                 document.getElementById('r-name').innerText = document.getElementById('patient-name').value || 'Sin Registro';
@@ -1869,9 +1841,9 @@
             document.getElementById('ai-clinical-output').innerHTML = '<p class="text-slate-400 italic font-sans text-xs">Esperando el diagnóstico de la dimensión clínica (ansiedad, psicopatología de la adolescencia)...</p>';
             document.getElementById('ai-pedagogical-output').innerHTML = '<p class="text-slate-400 italic font-sans text-xs">Esperando el análisis psicopedagógico (desempeño académico, impacto en el aula, socialización)...</p>';
             document.getElementById('ai-diagnosis-output').innerHTML = 'Esperando consolidación de conclusiones del caso...';
-            document.getElementById('ai-interventions-output').innerHTML = '<p class="text-slate-400 italic text-xs col-span-2 font-sans">Esperando asignación de adecuaciones por el motor de IA...</p>';
+            document.getElementById('ai-interventions-output').innerHTML = '<p class="text-slate-400 italic text-xs col-span-2 font-sans font-sans">Esperando asignación de adecuaciones por el motor de IA...</p>';
 
-            window.showToast("Vaciador limpio y nuevo folio unificado generado.", "info");
+            window.showToast("Vaciador limpio y nuevo folio de expediente generado.", "info");
         }
 
         function fetchWithRetry(url, options, retries, delay) {
@@ -1927,7 +1899,7 @@
             const payloadScores = JSON.stringify(window.tScores);
 
             const systemPrompt = "Actúa como un psicólogo clínico especialista en adolescencia y orientador psicopedagógico en México. \
-            Debes de proveer una interpretación formal de doble valoración: una clínica (salud mental) y otra psicopedagógica (desempeño académico y social escolar).\
+            Debes proveer una interpretación formal de doble valoración: una clínica (salud mental) y otra psicopedagógica (desempeño académico y social escolar).\
             Escribe con un vocabulario técnico mexicano de alta formalidad.\
             Estructura tu respuesta estrictamente bajo el siguiente formato JSON para inyección interactiva:\
             {\
@@ -1983,13 +1955,12 @@
                     document.getElementById('ai-pedagogical-output').innerHTML = parsedReport.pedagogical;
                     document.getElementById('ai-diagnosis-output').innerHTML = parsedReport.diagnosis;
 
-                    // Inyección de intervenciones recomendadas
                     const intervContainer = document.getElementById('ai-interventions-output');
                     if (intervContainer) {
                         intervContainer.innerHTML = '';
                         parsedReport.interventions.forEach((rec) => {
                             const recNode = document.createElement('div');
-                            recNode.className = "p-3.5 bg-slate-50 rounded-lg border border-slate-200/60 text-sm";
+                            recNode.className = "p-3.5 bg-slate-50 rounded-lg border border-slate-200/60 text-sm font-sans";
                             recNode.innerHTML = `
                                 <strong class="text-navy-950 block mb-0.5 font-sans">${rec.title}</strong>
                                 <span class="text-slate-600 block text-xs leading-relaxed text-justify font-sans">${rec.desc}</span>
@@ -2058,13 +2029,13 @@
                     infoModal.className = "fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 no-print";
                     infoModal.innerHTML = `
                         <div class="bg-white rounded-xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4 font-sans">
-                            <div class="flex items-center gap-2 border-b border-slate-100 pb-3 font-sans">
-                                <i class="fa-solid fa-user-doctor text-gold-500 text-lg"></i>
-                                <h4 class="font-extrabold text-navy-950 text-sm font-sans">Supervisor de Doble Valoración (IA)</h4>
+                            <div class="flex items-center gap-2 border-b border-slate-100 pb-3 font-sans font-sans">
+                                <i class="fa-solid fa-user-doctor text-gold-500 text-lg font-sans"></i>
+                                <h4 class="font-extrabold text-navy-950 text-sm font-sans font-sans">Supervisor de Doble Valoración (IA)</h4>
                             </div>
-                            <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line text-justify font-sans">${responseText}</p>
-                            <div class="flex justify-end pt-2">
-                                <button id="close-advisor-modal" class="px-4 py-2 bg-navy-900 hover:bg-gold-500 hover:text-slate-950 text-white font-bold rounded-lg text-xs transition-all uppercase tracking-wide">
+                            <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line text-justify font-sans font-sans">${responseText}</p>
+                            <div class="flex justify-end pt-2 font-sans">
+                                <button id="close-advisor-modal" class="px-4 py-2 bg-navy-900 hover:bg-gold-500 hover:text-slate-950 text-white font-bold rounded-lg text-xs transition-all uppercase tracking-wide font-sans">
                                     Cerrar Asesoría
                                 </button>
                             </div>
@@ -2094,12 +2065,14 @@
             }
         }
 
-        // Exposición crítica de manejadores globales para que los elementos HTML puedan interactuar
+        // Registro de funciones en el ámbito global (window)
         window.switchTab = switchTab;
         window.buildItemsGrid = buildItemsGrid;
         window.toggleItemState = toggleItemState;
         window.updateItemValue = updateItemValue;
         window.updateItemStyle = updateItemStyle;
+        window.clearActiveResponse = clearActiveResponse;
+        window.toggleSpeechRecognition = toggleSpeechRecognition;
         window.processAllCalculations = processAllCalculations;
         window.loadBulkAnswers = loadBulkAnswers;
         window.fillAllResponses = fillAllResponses;
@@ -2110,11 +2083,11 @@
         window.saveCurrentReportToDB = saveCurrentReportToDB;
         window.restoreSavedReport = restoreSavedReport;
         window.confirmReportDelete = confirmReportDelete;
+        window.confirmActiveReportDelete = confirmActiveReportDelete;
+        window.executeActiveReportDelete = executeActiveReportDelete;
         window.downloadBackupJSON = downloadBackupJSON;
         window.downloadBackupJSONForSingle = downloadBackupJSONForSingle;
         window.uploadBackupJSON = uploadBackupJSON;
-        window.clearActiveResponse = clearActiveResponse;
-        window.toggleVoiceDictation = toggleVoiceDictation;
         window.triggerGeminiAnalysis = triggerGeminiAnalysis;
         window.triggerGeminiQuery = triggerGeminiQuery;
         window.toggleApiKeyVisibility = toggleApiKeyVisibility;
@@ -2135,8 +2108,8 @@
 
             document.addEventListener('keydown', handleKeyboardInput);
 
-            // Recuperar API Key guardada de Gemini
-            const savedKey = localStorage.getItem('mmpi_a_gemini_key') || '';
+            // Cargar API Key guardada de Gemini (con tu token integrado como valor predeterminado)
+            const savedKey = localStorage.getItem('mmpi_a_gemini_key') || 'AQ.Ab8RN6Kob0qqkdHPDpk8wsMK4KlJbBRCsGvioU0SH0obVp57mw';
             const keyField = document.getElementById('gemini-api-key');
             if (keyField) {
                 keyField.value = savedKey;
@@ -2149,7 +2122,7 @@
             initFirebase();
         }
 
-        // Asegurar la ejecución robusta en el ciclo del navegador
+        // Ejecutar de forma segura según el estado de carga del DOM
         if (document.readyState === 'complete' || document.readyState === 'interactive') {
             startApplicationWorkflow();
         } else {
